@@ -1,0 +1,32 @@
+{
+  "schema": "composition-graph-native-evidence-1",
+  "model_repo": "chiqui7/yolo11-manga-seg",
+  "model_revision": "7f5f5c0464f2eeb57282f16da760eb8828a8716a",
+  "model_file": "yolo11s-seg.onnx",
+  "model_sha256": "d87389af4350954143a216bcfe40fd2ad93312cb136534e6073c9c740d98b646",
+  "model_size": 41227478,
+  "confidence": 0.25,
+  "nms_iou": 0.45,
+  "model_long_edge": 1024,
+  "mask_grid": 4,
+  "view_width_ratios": [
+    2.5,
+    5.0
+  ],
+  "overlap": 0.5,
+  "match_iou": 0.5,
+  "match_containment": 0.8,
+  "minimum_shared_cells": 20,
+  "crop_padding": 4,
+  "native_context_margin": 96,
+  "canvas_color_tolerance": 28,
+  "native_component_link_radius": 2,
+  "minimum_scene_pixels": 800,
+  "optional_confidence": 0.5,
+  "unexplained_min_cells": 200,
+  "max_mask_cells": 32000000,
+  "cpu_threads": 2,
+  "release_allowed": false,
+  "quality_labels_available": 0,
+  "protocol": "Frozen before new model inference. No source IDs or audit boxes enter detector. CH01 audit is development, not holdout."
+}

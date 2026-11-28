@@ -1,0 +1,2 @@
+[ WARN:0@0.527] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+{"output": "/workspace/audit-evaluation/final-source-trial", "status": "COMPLETE_UNVERIFIED", "seconds": 10.38089247400012, "actual_accuracy": null, "production_ready": false}

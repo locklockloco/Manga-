@@ -1,17 +1,17 @@
-# General-purpose manga extractor — unreleased research branch
+# New unreleased systemic-audit engineering — 2026-11-28
 
-This is the benchmark/annotation/model-feasibility foundation requested by the redesign kit. **Not production-ready. No new numbered release, no accepted detector replacement, no crop approval, and no merge into main.**
+This is **new implementation**, not the older research backup. It is **not production-ready, not a new app release, and not merged into main**.
 
-[Download the research application source ZIP](general-redesign-review/Manga_General_App_Research_Source.zip) — 353,161 bytes, below 5 MB.
+[Download updated complete source ZIP](systemic-audit-review/Manga_Audit_Engineering_2026-11-28.zip) — 406,510 bytes.
 
-[Read the measured report](general-redesign-review/RESEARCH_REPORT.md) · [Install and workflow](general-redesign-review/GENERAL_REDESIGN.md) · [Blocked quality gates](general-redesign-review/release_gates.json)
+[Read the fresh evaluation report](systemic-audit-review/AUDIT_EVALUATION_REPORT.md) · [Real before/after previews](systemic-audit-review/BEFORE_AFTER.md) · [Test results](systemic-audit-review/AUDIT_TEST_RESULTS.md) · [Exact source diff](systemic-audit-review/unreleased_changes.patch) · [Browse changed files](systemic-audit-review/changed_files) · [Build identity](systemic-audit-review/DELIVERY_INDEX.json)
 
-The source preserves the existing importer, source mapping, identity checks, checksum repair, immutable history and review UI. It adds source-frozen corpus intake, native reference labeling, evaluator integration, local CPU panel-model trials, a bounded multi-chapter queue and handoff contracts. Model weights are optional, separate and explicitly documented.
+Implemented: two-scale overlapping scene masks, constrained chapter-wide grouping, native-pixel composition support, source-only alternatives/coverage tasks, safe experiment identity/checkpoints, pause/cancel/resume, and actual exported-file hash repair. Existing production source/revision/manual-review protections are retained.
 
-Real data: 279 unchanged native source strips across Chapters 1 and 5; 50 fixed development windows compared with the unchanged detector, a learned panel/bubble model and a hybrid. No human-approved gold exists, so quality precision/recall is N/A. The model still proposes standalone RIIING/SFX and nested clock fragments; it was not installed as the default cropper. Chapters 2–4, the R7 ZIP named by the kit, and a distinct style were not present in the task environment. Holdout acceptance remains pending.
+Fresh real input: only CH01 S0020–S0029 (10 native strips). Full CH01/CH05 and untouched/style originals are unavailable now. Multi-chapter infrastructure has synthetic tests; no fresh native multi-chapter accuracy claim is made. Overall precision/recall remain N/A with zero human-approved labels.
 
-The private native-art evidence is provided separately in chat as 32 ordinary ZIPs, all below 5 MB, including originals, comparisons, native failures, exact source maps and the complete S0039–S0042 join check. No new chapter artwork or model weights are added to this public research branch. Report-relative evidence paths describe that private extracted folder.
+Actual visual results are mixed: one compound layout separates as hypotheses and the native layer restores a helmet tip missed by a frame-only ablation, but dialogue expansion, scene merges and review overload remain. Default detector adoption is blocked.
 
-Extract the research source ZIP on a computer, install requirements and use `python -m manga_tool research --help` or `python start.py`. Read GENERAL_REDESIGN.md before running the experiment. Linux CLI/Chromium were checked; native Windows/macOS and GPU are untested.
+New source SHA-256: `b56aca9c1539983b62666a73ae9ce54a198bd9ee12d562c7e6170defe69e8ddc`. Old backup SHA-256: `a2557002caebf86fb34ea77dba76dbd73ea2b3bcca47631c3e3e2db02df20caa`. The archives differ; 21 files changed, with a patch checked to reproduce this source from the old ZIP.
 
-SHA-256 of source ZIP: `a2557002caebf86fb34ea77dba76dbd73ea2b3bcca47631c3e3e2db02df20caa`.
+Read AUDIT_IMPLEMENTATION.md in the source ZIP. New command: `python -m manga_tool research composition-trial --help`. Existing supervised app: `python start.py`. Native Windows/macOS/GPU and fresh 200/500 native-strip validation remain untested. No model weights or original full source strips are published here.

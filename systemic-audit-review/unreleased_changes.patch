@@ -1,0 +1,1238 @@
+--- /dev/null
++++ b/AUDIT_EVALUATION_REPORT.md
+@@ -0,0 +1,102 @@
++# Audit engineering implementation and fresh evaluation — 2026-11-28
++
++**This is new source code, not the older research ZIP. It is an unreleased experiment, not an accepted application update.** The missing earlier experiment cannot be independently recovered from the previous workspace, so this report describes only the code and tests recreated/executed now. Earlier 279-strip/full-chapter claims are not used as evidence for this implementation.
++
++**Quality decision: do not replace the default detector or release unattended extraction.** There are useful scene hypotheses and an independently demonstrated native-boundary rescue, but excessive dialogue/exterior area, merged scenes and too many review alternatives remain. Overall complete-artwork improvement over the current app has not been established.
++
++## What actually changed
++
++The old source ZIP has SHA-256 `a2557002caebf86fb34ea77dba76dbd73ea2b3bcca47631c3e3e2db02df20caa`. The updated archive, changed-file inventory and patch are recorded separately in BUILD_IDENTITY.json / DELIVERY_INDEX.json. The new CLI subcommands and these implementation files do not exist in that backup:
++
++- `scene_layers.py`: four-class ONNX instance-mask inference with pinned weights, source-global mask coordinates and validated compressed mask checkpoints.
++- `composition_graph.py`: two-scale overlapping chapter context, constrained scene grouping, majority support with retained union alternatives, and native-pixel connected-component composition evidence. It preserves all scene-seeded components rather than selecting a face, person or largest object.
++- `scene_experiment.py`: multi-chapter development runner, strict job/input/model/settings/code/library identity, atomic checkpoints, pause/cancel/resume, source-only abstention, source-local unclassified-content tasks, immutable review rasters and checksum-verified repair of actual exported PNGs.
++- `scene_evaluate.py`: explicit human-reference polygon/mask evaluation; no numeric quality score without genuine approved references. Inferred scenes cannot approve themselves.
++- `scene_cut_risk.py` plus the supplied unchanged `audit_seam_guard.py`: crop-boundary-only warnings. Internal source seams are not cuts. Narrow/unknown evidence requests review without claiming a positive continuation or automatically merging.
++- New CLI integration, audit taxonomy help, optional pinned downloader, portable fixture/corpus preparation, unchanged-baseline runner, source-backed comparison builder, and new regression tests.
++
++The production runner, image source renderer, identity/pipeline/storage/repair code, existing detector, artwork boundary modules, batch queue and review application remain byte-identical to the recovered backup. Existing commands and manual correction protections are retained. New research outputs are isolated from production workspaces and never create human-approved artwork.
++
++## Available data and what was not tested
++
++The reattached audit is byte-identical to the previous supplied audit: 4,694,079 bytes, SHA-256 `dfae4b514825bedf4ff27fe58a3aa185c092c0635b97bdaefe066beaa92e6efc`. Its report, source maps, builder, seam diagnostic, regression tests, original JPEGs and comparisons were inspected.
++
++**Only original CH01 strips S0020–S0029 are available now:** ten native 690×1280 JPEGs, processed unchanged and in original order. Their ten-strip coordinate system starts at S0020 y=0; its original chapter offset is 24,320 pixels. Source IDs and native pixel maps remain intact. This is not the full Chapter 1 archive. The recovered GitHub backups contain older previews/manifests, not the missing full native originals.
++
++Fresh native input for complete CH01, CH05, unseen chapters and a different series/style is absent. They are recorded as unavailable, not counted as tested. Synthetic two-chapter tests validate isolation/restart infrastructure only. **No fresh native multi-chapter quality claim is made.**
++
++The audit ZIP omits `failed_crops/` and `analysis_candidates/` despite referencing them in tests. A separate derived fixture tree reconstructs decoded RGB rasters from the unchanged sources and the exact provided maps. Historical PNG encodings were not supplied and were not recovered. The audit replacements remain unapproved assistant hypotheses. REF01/03/05/07/08 remain USER REJECTED; the other five remain NOT APPROVED. Those decisions do not define correct target rectangles.
++
++## Method and limits
++
++Learned panel, bubble, text and SFX masks run on overlapping 1728- and 3456-pixel chapter views with 50% overlap. These are analysis views, not final crop heights or assumptions about source-strip boundaries. Mask association uses actual shared support within common visible context; distinct instances in the same view cannot be fused. Conflicts and open compositions retain source-review alternatives. Very long art that never appears vertically closed in any analysis view is withheld even if its union looks plausible; automatic long-composition acceptance remains a limitation.
++
++Native analysis estimates exterior canvas color and connects visible non-optional source structure to all scene seeds, including disconnected seeded components. It can retain a helmet or prop protruding outside a learned frame. Optional masks influence geometry evidence only; saved source RGB is never painted, erased, inpainted, blended or resampled. No fixed output aspect ratio or face-close-up objective exists.
++
++**A learned frame mask and color connectivity still do not identify complete artwork semantically.** Balloon outlines can connect to drawing edges; dark native canvas can be confused with intended backgrounds; missed frame hypotheses can swallow neighboring art. The native stage can rescue real protrusions and also expand into dialogue or another scene. These observed failures prevent adoption. No model was trained/fine-tuned on the audit or presented as a whole-art ground-truth model.
++
++Configuration was frozen before new inference. No thresholds, weights or crop rules were tuned to a case after inspecting its outputs. Generic pause-state, checkpoint/dependency and diagnostic-unknown safeguards were tested during implementation. The final source ran again after these changes; its masks, bounds, source routing and native raster hashes match the preceding trial exactly. The final config hash is in protocol/config.sha256.
++
++## Fresh operational results — not accuracy scores
++
++| Measurement | Fresh available-input result |
++|---|---:|
++| Native originals processed | 10, CH01 S0020–S0029 only |
++| Unchanged baseline raw records | 16 |
++| Baseline metadata-only records | 3 |
++| New inference views | 21 |
++| New raw scene hypotheses | 19 |
++| New ordinary unverified PNG proposals | 6 |
++| New source-only hypotheses, no art PNG | 13 |
++| Cross-source hypotheses, correctness unmeasured | 11 |
++| Grouping conflicts | 1 |
++| Unclassified visible-feature review tasks | 2 |
++| Human-approved reference labels | 0 |
++| Actual complete-art precision / recall / semantic mask IoU | **N/A** |
++| Whole or held-out chapters quality-tested now | **0** |
++
++Thirteen of nineteen hypotheses require source-only review. These are not nineteen verified distinct illustrations. A smaller export count, more abstention, successful text masking or two unknown-feature tasks is not improved artwork recall or source-coverage accuracy. The source-local feature audit can also miss uniform/low-contrast content; it is not an exhaustive semantic missing-art detector.
++
++Final fresh baseline runtime: 37.69 seconds. Final new-run duration: **10.38 seconds**. Stage observations: model inference 7.62s; association 0.012s; native analysis 1.42s; unexplained-content audit 0.32s; PNG export 0.53s. Remaining elapsed time includes parsing, hashing and orchestration. New process peak RSS: **313,053,184 bytes**. CPU runs overlapped other work, so this is not a controlled speed benchmark. OpenCV 5.1 logged an unsupported target-setting warning in its new graph engine; it completed inference with CPU as the only available OpenCV target. GPU is untested.
++
++## Inspected real images: gains and remaining failures
++
++All ten paired audit comparisons, the five full-source two-strip viewports and key original-neighbor contexts were inspected by the assistant. This is not independent human gold labeling. Each case has source IDs, native coordinates, baseline/new IDs, retained alternatives and an explicit observation in VISUAL_FINDINGS.json / source_pairs.json.
++
++| Case | Observation against freshly rerun baseline |
++|---|---|
++| REF01, S0020–S0021 | Both current methods retain complete visible divers across the source boundary. Archived rejected crop loses the head, but that defect is already absent in the current baseline. New geometry is identical to baseline here. |
++| REF02, S0021 | Geometry matches baseline; visible helmet, hand, body and frame retained. No new framing gain. |
++| REF03, S0022 | New hypothesis expands into large balloon/dark gap and a sliver of the previous scene. Worse framing; source-only, no art PNG. Shelf illustration and embedded balloon cannot be separated by erasing pixels or blindly removing the top. |
++| REF04–REF05, S0022–S0023 | New hypotheses separate shopping and milk-can scenes merged by baseline. Upper hypothesis is still source-only and includes excess dialogue; lower exported draft retains lower equipment but also extra balloon/exterior area. This is not two accepted automatic crops. |
++| REF06, S0024–S0025 | New source-only hypothesis combines two illustrations and dark gutter. Unresolved merge; not an artwork PNG. |
++| REF07, S0026 | Frame/drawing retained, but new ordinary proposal expands upward to preserve most of the balloon. **Remaining artwork-first failure in an exported unverified PNG.** |
++| REF08, S0026 | Similar visible frame to baseline; slightly more exterior. Source-review routing does not establish success. |
++| REF09, S0026–S0027 | Same-inference mask-only ablation starts at local y8960 and clips the protruding helmet tip. Native analysis starts y8940 and retains it: **20 pixels of upper extent recovered**. Current baseline already starts y8940 too. This improves the frame-only ablation, not the current app. |
++| REF10, S0029 | Full-width painting remains, but new source-only hypothesis adds upper dialogue/dark exterior. No accepted framing improvement. |
++
++The full source-window views also expose overlapping duplicate fragments around scenes and dialogue. Those retained alternatives contribute to review overload; they are not counted as successful independent panels. The standalone S0055–S0065 SFX/text cases, S0176 portrait and both CH05 egg scenes cannot be retested without their native originals. Older results and resized screenshots are not substituted.
++
++## Reliability and fresh tests
++
++Final repository run: **240 passed, 19 skipped, 4 deselected in 239.68s (0:03:59)**. The suite was run against the final source, including the dependency/unknown-seam safeguards.
++
++The final focused run passed **32 cases** in 1.24 seconds: 24 new engineering cases and the 8 supplied audit tests. This overlaps the repository suite; do not add the counts as independent quality observations. Tests cover source/chapter/settings/library mismatch, constrained reconstruction, protruding illustrated components, multiple characters/background, standalone text source-only routing, mask corruption/resource budgets, pause/cancel/crash/resume, public PNG corruption/truncation/missing/replacement, reversible hiding/restoration, interrupted atomic writes, immutable-history recovery and zero-reference approval gates.
++
++Real completed replay used all 21 validated view checkpoints, **zero** new model inferences and identical chapter payloads in **1.89 seconds**. A deliberately damaged public PNG in a separate copy was repaired byte-for-byte from its valid immutable revision. All six actual new proposal PNGs matched their original source RGB crop rectangles exactly, all thirteen source-only hypotheses had no art PNG, and all ten original fingerprints remained unchanged.
++
++These checks establish integrity and recovery behavior. They do not establish that crop boundaries include every required drawing. Existing app manual corrections/revisions were not replaced. No current user production workspace was available to migrate or audit directly; retained correction tests use their test fixtures.
++
++Native Windows/macOS, GPU, genuine fresh 200/500-strip stress jobs, complete chapters and held-out/style quality remain untested for this implementation. The four large stress tests were excluded explicitly. No production-ready claim or numbered release is made.
++
++## Reproduce and inspect the changed source
++
++Use the complete updated source archive, not the old 353,161-byte backup. Its BUILD_IDENTITY.json and patch identify changed files. `python -m manga_tool research composition-trial --help` is one quick distinguishing check: the old ZIP lacks this command and the new scene modules. Install/run commands are in AUDIT_IMPLEMENTATION.md. The retained `python start.py` supervised app still works with its original detector.
++
++Model: `chiqui7/yolo11-manga-seg`, revision `7f5f5c0464f2eeb57282f16da760eb8828a8716a`; 41,227,478 bytes, SHA-256 `d87389af4350954143a216bcfe40fd2ad93312cb136534e6073c9c740d98b646`. The primary card declares MIT; training-data provenance and downstream deployment clearance are unestablished. Weights are not included, downloaded at startup, or accepted for deployment. Inference was local; no original artwork was uploaded to a model service.
++
++## What is still required
++
++The next acceptance step needs complete original chapter inputs and independently reviewed complete-composition/essential-detail labels, optional text masks and negative examples. CH01/CH05 are development material, not unseen validation. Freeze the model/config before genuinely unseen chapters and another style, then measure complete-art recall/precision, cutoffs, merges/splits/duplicates, false-art exports, outside dialogue area, missed artwork and practical review time.
++
++The ten unapproved audit replacements will not be promoted to reference truth to inflate scores. Until native multi-chapter and human-reference evaluation demonstrates improvement and the visible failures above are resolved, this implementation remains **unreleased research**.
+--- /dev/null
++++ b/AUDIT_IMPLEMENTATION.md
+@@ -0,0 +1,44 @@
++# New unreleased audit implementation — 2026-11-28
++
++This source snapshot contains new implementation; it is not the previous research ZIP. See `BUILD_IDENTITY.json`, `unreleased_changes.patch`, `AUDIT_EVALUATION_REPORT.md` and `AUDIT_TEST_RESULTS.md` in the delivery/review branch. The default production detector remains unchanged because the new experiment fails quality acceptance. No new application version or accepted automated mode is released.
++
++New commands:
++
++```sh
++python -m pip install -r requirements.txt
++python tools/fetch_scene_layers.py models/scene_layers.onnx
++python -m manga_tool research composition-trial evidence/corpus/dataset.json -o runs/composition --weights models/scene_layers.onnx --config benchmark_spec/composition_graph_config.json
++python -m manga_tool research composition-score evidence/corpus/dataset.json --pred runs/composition/predictions.json -o runs/composition/score.json
++```
++
++The corpus format and native annotation interface are retained. For multiple complete chapter archives use the existing `research init-corpus` plan workflow in GENERAL_REDESIGN.md. Only development chapters enter this development runner; missing/held-out chapters are refused. All source hashes are validated before checkpoint reuse and again after computation. A partial audit window does not become a full chapter merely by assigning a chapter ID.
++
++To reproduce from this specific audit alone:
++
++```sh
++python tools/prepare_audit_corpus.py path/to/extracted_audit -o evidence/corpus/dataset.json
++python tools/run_composition_baseline.py evidence/corpus/dataset.json -o runs/baseline
++python -m manga_tool research composition-trial evidence/corpus/dataset.json -o runs/composition --weights models/scene_layers.onnx --config benchmark_spec/composition_graph_config.json
++python tools/compare_systemic_audit.py path/to/extracted_audit evidence/corpus/dataset.json runs/baseline/predictions.json runs/composition/predictions.json -o comparisons
++python tools/rebuild_audit_fixtures.py path/to/extracted_audit derived_audit
++python -m pytest -q -m 'not large'
++python -m pytest -q derived_audit/tests
++```
++
++For byte-identical saved dataset identity, use the delivered frozen `corpus/dataset.json` and its adjacent storage relocation sidecar. Regenerating a corpus in a different location creates a separately identified experiment, rather than silently reusing old results.
++
++The model is `chiqui7/yolo11-manga-seg`, pinned revision `7f5f5c0464f2eeb57282f16da760eb8828a8716a`, 41,227,478 bytes, SHA-256 `d87389af4350954143a216bcfe40fd2ad93312cb136534e6073c9c740d98b646`. [Model card](https://huggingface.co/chiqui7/yolo11-manga-seg/tree/7f5f5c0464f2eeb57282f16da760eb8828a8716a) declares MIT; training-data provenance and downstream deployment clearance are unestablished. Weights are not bundled, automatically downloaded, or accepted for production. Actual tests used local CPU/OpenCV 5.1.0/Pillow 13.0.0 on Linux. Native Windows/macOS/GPU remain untested. Existing `python start.py` still starts the retained supervised application.
++
++The new engine uses overlapping views at two scales, four learned region categories, constrained cross-view mask association, majority support with union alternatives, and native pixel-component evidence that retains all scene-seeded components. It targets composition support rather than faces. It never paints source pixels or forces an aspect ratio. Native color connectivity remains fallible: it can also retain lettering or bridge scenes. Model frames are not complete-art ground truth.
++
++All saved artwork remains unverified. Source-only tasks get no art PNG. Six ordinary unverified proposals were exported in the available real-window test; several have poor framing. Existing immutable revisions, source-integrity protections and manual corrections in the production application were not replaced or edited. Research exports have independent checksummed immutable rasters and repairable projections. Reclassification hides only a public projection and retains immutable history.
++
++Pause/cancel between stages using `control.json` in the experiment folder:
++
++```json
++{"action":"pause"}
++```
++
++Use `run` or `cancel` as the other actions and rerun the same command to resume. Completed mask checkpoints are validated and reused; changed source/settings/chapter/model/code require a new experiment folder. Damaged public PNGs are checked against real file hashes and atomically repaired from valid immutable revisions. A damaged immutable revision fails clearly and preserves originals/history rather than being trusted or silently replaced.
++
++The new masks, source-local unclassified-content tasks and diagnostic seam warnings aid review. They do not establish semantic coverage, complete-character detection or actual quality accuracy. Positive texture at a crop cut is not permission to merge scenes. Normal technical seams inside a reconstructed crop are not suspicious cut boundaries.
+--- /dev/null
++++ b/AUDIT_TEST_RESULTS.md
+@@ -0,0 +1,14 @@
++# Fresh test results — 2026-11-28
++
++- Repository: **240 passed, 19 skipped, 4 deselected in 239.68s (0:03:59)**. Four large stress cases were excluded with `-m 'not large'`. Missing real-data fixtures caused skips; these are not passes.
++- Final focused run: **32 passed**, 1.24 seconds: **24 new engineering cases** plus the **8 supplied audit tests** on explicitly reconstructed fixtures. This overlaps the repository suite and must not be added to its count as 32 independent extra tests. The final source also records NumPy compatibility and distinguishes unknown narrow-seam evidence from positive continuation.
++- Real data: all **10** available native CH01 audit originals rehashed unchanged. New detector ran **21** overlapping inference views. Six actual public proposal PNGs matched their original RGB crop rectangles exactly. Thirteen source-only hypotheses had no art PNG.
++- Real completed restart: all **21** checkpoint views reused, **zero** new model inferences, identical chapter payloads in **1.89 seconds**. A deliberately corrupted exported PNG in a COPY of the real experiment was repaired byte-for-byte from its valid immutable revision.
++- Existing production runner, pipeline, identity, source renderer, storage, review, detection and artwork modules remain byte-identical to the recovered source backup. Existing job-identity, projection-repair and manual-correction regressions were included in the repository run.
++- Native Windows/macOS/GPU, fresh 200/500 genuine-strip runs, full CH01, CH05 and unseen/style quality acceptance were **not tested this turn** because those original chapter inputs are unavailable. Synthetic two-chapter tests exercise infrastructure only.
++
++New tests cover cross-view reconstruction without fixed source-height cuts, keeping coexisting panels separate, parent/child conflicts, mask checksum and memory budgets, native protruding-art retention, preserving multiple characters/background, optional exterior balloon geometry, standalone text source-only routing, multiple-chapter isolation, completed restart, source/settings/input safety, pause/cancel, inference interruption, actual corrupted/truncated/missing/replaced PNG hashes, reclassification restoration, interrupted atomic replacement, a crash after immutable commit, native-support hypothesis serialization, absent human references and refusal of inferred approval.
++
++The supplied ZIP lacks the PNG folders required by its tests. `tools/rebuild_audit_fixtures.py` reconstructs their decoded RGB rasters from unchanged original sources and the supplied coordinate maps into a separate folder. It does not recover missing historical PNG encodings or turn unapproved assistant boxes into gold.
++
++**Engineering tests do not measure complete-artwork accuracy.** Zero human-approved reference instances are available. Precision, recall and semantic mask IoU remain N/A, and release remains blocked by visible quality failures and missing held-out/multi-chapter validation.
+--- /dev/null
++++ b/BUILD_IDENTITY.json
+@@ -0,0 +1 @@
++{"base_source_zip_sha256":"a2557002caebf86fb34ea77dba76dbd73ea2b3bcca47631c3e3e2db02df20caa","build_id":"unreleased-systemic-audit-2026-11-28","config_sha256":"56143e91ca5da822289798c5f061652160f1e21b9363ac25dbe7b6323e0c8ed4","human_approved_references":0,"production_ready":false,"quality_status":"UNACCEPTED_EXPERIMENT","real_input_scope":"Only CH01 S0020–S0029; no complete or held-out chapter","run_sha256":"e08ed14298cce3c16b587115e1cfee93bbf0bbd457f4b60817c85c91a8394fc3","source_files_sha256":{"ARTWORK_BOUNDARY_RESEARCH.md":"38e7bfc27e0956174f1f6a6a09db11f476e7b57113ef0db036d9a24ef07c0dfa","ARTWORK_FIRST_REPORT.md":"84e9c91ae60080c8ddd58c3f0549c67c215d52cc4a74e93036c795c5a3920810","AUDIT_EVALUATION_REPORT.md":"16145dd46c63475a050570d7db5525edcdfe3242b30219eec91c69ee2aca76b3","AUDIT_IMPLEMENTATION.md":"03133616072c05beadd1bdc43f393f32d9d7a368e246a07c42906817480b8beb","AUDIT_TEST_RESULTS.md":"1c6706a6777da4c71d128bb2e344c514539ff5e0182bfa0e1b4e86c89deec7f6","CHANGELOG_ARTWORK_RESEARCH.md":"5f0f9a4a9b1960e520557780094411f7b3e45b556fd3cae706dabad96b41f138","CHANGELOG_AUDIT_ENGINEERING.md":"31830b50eec619d857d7a231a09115dfb828c303c9a8e083cf33945790511349","CHANGELOG_INTEGRATED.md":"3d6e2aba3267f6839bbee872bbc7424b34e59abe7a1119b18fe47c0e444a110c","CHANGELOG_V3.md":"6a874ff8befc250cad41f3d1c91d198be4e5c7d45a6ce6117219a60aa8706307","CHANGELOG_V3_1.md":"889be278f237fe0beab834712525bb325841af980dfd421676fed3c91dd909e6","CHANGELOG_V3_2.md":"43b27035eeff2cf68f16045b61c4a6c7e6849fc1c86e7f03ca5b85de2e906cfc","CHANGELOG_V3_3.md":"d2f0fd0f2ee2314c1f34f0954ac825e73858dcff5c07f4c7d9d56a2dd9d6bb9e","FINAL_VALIDATION.md":"9ea64e696eac1d08e2a47ae408b27d499854fb37675b6c91a0c04adffe63e406","FIX_REPORT.md":"8e76b9a23d2bff25b29e3f46fb5779749ffc357d4a5325cf25824fb760f9a9c2","GENERAL_REDESIGN.md":"dc3090dfe055810f6277cd86fecb92582b516989c6d737132cd6ac99c3e73eea","INTEGRATED_REPORT.md":"21111a444c9f1d896f950417fa6dff4eb029a24e4f915446ab315454af629954","LICENSE":"6d84c9060a40294bfcada8e211fab76cf1e785925ba1a2351eb6da9e9d890da8","README.md":"732c90eb95cdf92b81b20b2cebd302783725290fcffcdaf5d5826537022ef458","README_HISTORICAL.md":"c1f9415445d8d25b6d7c0c4cec221c836b27af23b6953c844aa587c64a617ca0","START_HERE.txt":"9fa85435fc9c5f8f5746ee9fe4ea7946ebc86297ccc17d39e6dfe266f1c97c98","V33_STATUS.md":"209ea108183172dd7ad7a97b251ad6a84afa72b556740844cc2ef14aab19dcce","VALIDATION.md":"8a96255d1665020d74f9018e8c0832cf4505ee3a2ee479ba756dcc1fdd74e30d","benchmark_spec/01_MASTER_CODEX_SPEC.md":"9729da59a515c3ca4d8d8f05bb40be568b40e6261144be96e49b9447806df3f7","benchmark_spec/02_LABELING_GUIDE.md":"428d9e615b2cf05ccf77091c2dd0ba16a9d108795a48789fb0a9854689008944","benchmark_spec/03_EVALUATION_AND_RELEASE_GATES.md":"909fdcb9526c74a0dbad3794fc1e5cb7b33f0a0e7e67cd61f9feaf80a6667287","benchmark_spec/04_RESEARCH_OPTIONS.md":"3afa81a5479c67e233c3ef677d7495752ab699a1bd420e71cae22b56bcfdca35","benchmark_spec/05_KNOWN_FAILURES.json":"6b7ad04549a34f7bd2416a4156a15b1ed557a4b899e3326bb404b8d92433ef14","benchmark_spec/06_GOLD_TEMPLATE.json":"1ecd92fd174e06871de3d27902daf61a3ca60a8d7624b196e4f045992392e405","benchmark_spec/07_PREDICTION_TEMPLATE.json":"fb4d43aac791345a2ae6994350dc149ca6575757a479796dc492425c2ac0ae6c","benchmark_spec/08_COPY_TO_CODEX.md":"03960a6c3c9b9a64b4d71141d1de84e5ee0260b51bc3dd63efef4a13ecd7dbb8","benchmark_spec/09_SOURCE_ASSET_INVENTORY.json":"27572f70f358b090d0596242d57f4625c3ddf76e1c6c9b99e6bfe6a3e9361b4c","benchmark_spec/10_PROVISIONAL_SPLIT.json":"cbdfefdf4c32b21a8dcdd9940c1c1aaca099be9416e7d1caab7c0076e7a6c63b","benchmark_spec/START_HERE.md":"2d1c767b98625c180a50a64bc76ec89c2e697ba8592b4883e25c281671bd31b1","benchmark_spec/composition_graph_config.json":"56143e91ca5da822289798c5f061652160f1e21b9363ac25dbe7b6323e0c8ed4","benchmark_spec/evaluate.py":"d12a6534ae0ceb2e90e4193d30410e8e0fac4848807012a9b2c3c6bf0f034f30","benchmark_spec/tests/test_evaluate.py":"2596697e0c1cd9d4e2d65adfeb336d375a4275febd183a020ac3a2f61305ecac","benchmarks/gold_visual_a.json":"c5a6f28e6718440daf60008862769b179e562d9b2991b7141626c51fbb3d64e8","benchmarks/gold_visual_b.json":"a3606eeaed5d3baa1d0227774456dbd98168d2704f8f4ba29083f66a9a45d888","benchmarks/leviathan5_gold.json":"c08988c70e5e5fa629226deaa31e21fe2abca367fd90a556f9a2719940a86c52","examples/__init__.py":"374742308a3aecd05721b4c9eec739e10d6365925645bf706a38bcacb10a3c7b","examples/compare_selected.py":"cea6a28f09102aac5d5123aa613f1c46244e64f4c8eeb8106b8e56222ccfcdbc","examples/make_demo.py":"87bccc81eda2a21f7b0fb0cdb59f3c009e428474186f68e17924fa9cfc73b409","manga_tool/__init__.py":"3e7d7b8911f679b7e7b61e9915a76740621ea414d658d34825d7abc0fd98d920","manga_tool/__main__.py":"04e0d4e971388faf00186465e1056071a263490bbc084b473db81607e783177d","manga_tool/artwork.py":"6520e24aa0d89877b13ee09f1ea1ff22bbb8414cf36bd4ac95a75e66a0bcd77d","manga_tool/artwork_layers.py":"d478f4c174e75f84673bfb7087d77eafb244d3541af9369aa905594931f401a8","manga_tool/batch.py":"dc6a869410efb101b2fd1c6679643c49a0365ea42b42ebde1a7ea7dcc1a8ef01","manga_tool/benchmark/__init__.py":"fd8eb2669f7328deadc56483fc4d09d172a16f3bb6a86f16f20491eccff97f25","manga_tool/benchmark/__main__.py":"4b0fcc7a9582f617706178fc0285f96442788ba280bc02a738378f95d52efa26","manga_tool/benchmark/annotations.py":"462a38271b986e2ba85578c79947d7039ad468f428ea6ed14773a89855321c4c","manga_tool/benchmark/audit_seam_guard.py":"9aaa4306e67acb5f007776ef3f0dcaeba2812c6714a31b61e673ab6e1bd572ad","manga_tool/benchmark/composition_graph.py":"8bf5eb87205218d33d7500d679503be912445d910452de1e5ffe85ae45f979e7","manga_tool/benchmark/dataset.py":"e3e510d350660631a6b1473d1c3bf2b26eaa46f80d3c56a416fff7d41732439b","manga_tool/benchmark/handoff.py":"e844f51c24ad9ca5b43452b228af3f04ffffae6f9bc1c44c8a45295d1b46d5ee","manga_tool/benchmark/intake.py":"504d791eadb418ea12e9ca628cfabaa0dd90da1c05617062dc77f9cf72a11100","manga_tool/benchmark/scene_cut_risk.py":"bd3cfbd0905a6b2fbcc71e874c6edced55e153714f6094cc1d08c050b000f8d0","manga_tool/benchmark/scene_evaluate.py":"60d9bb262518222fc6f9b7d86eec503d136e90f272e0b32600a32f12ba5c133d","manga_tool/benchmark/scene_experiment.py":"de4da6c15ece1ef66696c043ce0d972a9ce0c26310fb73c1ac6e26885a9d92c9","manga_tool/benchmark/scene_layers.py":"43ed83f09d25faeee86fe09a78b9432738cd3b66d32f7b944cc42523d581a730","manga_tool/benchmark/score.py":"d302313bda7de03cd2cd5ba373497d5f370750f404b04df4e09de4ca00b13264","manga_tool/benchmark/static/annotation.css":"c8184bcae4fc64143066c45e152232e04af128bd54c51685eeffc5f801a2fd41","manga_tool/benchmark/static/annotation.html":"93fd3308960c7268e2871d640be8c15f7dec8723d5691b8667e7e54008155164","manga_tool/benchmark/static/annotation.js":"a060ea8b47dbd39589bc91fc1cc5aa976191e4c3bf656c92b03bac902f796ef7","manga_tool/benchmark/static/annotation_review.js":"1e93206833f8da507af8cb22538414b34c4aa90117d674c7a3c5e6ac491941d1","manga_tool/benchmark/trial.py":"29f6c48f879d250380a549d5ba29ab85d7336218221a0fdf24143bf986529e97","manga_tool/benchmark/web.py":"394eed42cbbdcb0443fb02f0a15cfd59ec8ba859d919443c7d324b5d7762ce09","manga_tool/chapter.py":"40d7df15dfbf22e0776eecde59fcc98d74d437a844ec491bea0bcdf62568e381","manga_tool/composition.py":"d44f93ee610d163d7ee368d58069ac9d9bab8e1b94a6d0ca88f21855848a48ac","manga_tool/detection.py":"2d7c0bf4a58453f20881f12e1427e0c6df3f54c183158cdc1999eaa92cf11bf4","manga_tool/identity.py":"5413b5692c9ded4167edb746603f16cb715966dc68ce81c319451e76a452d7c9","manga_tool/importer.py":"86c2dd039fe7c3a8317e8ae10e2817f59e1384b299a4c9a64e343fa0b270170e","manga_tool/picker.py":"266987595ffc8f294377fefea212ceabdd7c13ccc60e86f025cbe0379e13c3b5","manga_tool/pipeline.py":"7301fd6eeca158e6be96558e7b95480fd11d2bd40d184fdf772b3754df0cc077","manga_tool/qa.py":"10eda4633a7c6b569b5378f3af84cac1e0634967cba98c3a0d27703aa2b1e913","manga_tool/review.py":"0d8d5b7c15dc3cd20d4198a528d1bfa17f8962d39f91b84a8fc56e393bb5fead","manga_tool/runner.py":"a5b43d7788d4ec63de9fe27e3aa9e4e23b97a615c377a2cc0cd4d6c8761638d4","manga_tool/source_tasks.py":"a5e46d46a3c9e0c972afe9f9118e02bb46bfcefeb7bf0a7ac2c0d05f6daa8556","manga_tool/static/app.js":"2d98eb41a785b0e8e5b1befbc04828dca3345f09423e3300bb6346c31e453971","manga_tool/static/index.html":"12a7ce93b2246bff7336e38b8fefef6a712bfa643c73a036939b7accc1c92bd7","manga_tool/static/style.css":"5bbe55c9f54204810c759a45a970d8088d9d2826953086161c709dc403572672","manga_tool/storage.py":"92949be635720f96302986de5bc6d67525925ffce1aa2be51208d45bb2653690","manga_tool/text_evidence.py":"42651bb8ae028114ab8d1c1d11b7e8d9122f264dcdc7a69ada0c6022a150d2d2","pyproject.toml":"e6ea793e0e3e558a83f9d3b361f5569f507b589e93c12b49f62c6bdda47efabc","requirements.txt":"af6858763914766da521b89847258552f282d93d52eaaf84773d318ee55db2d6","start.py":"43c9811226eb5caafbed1477c1fbabb9cbd18d32b307963133089e38343ba6ac","start_macos.command":"a6798268ce0fdd9834ee69528b9dd45d9bbe27f45af633c2c0a5d57ec7379dc3","start_windows.bat":"2c4f6b10c209967f80d782f35006b5e71a1f72e647fa28a8b8d977b32638d824","tests/browser_smoke.py":"3911ed3dbc981c92837280bed6d9b44f06016133dd56d553a482ddb65a173f25","tests/browser_v3.py":"d7a1b7fea211cd1cfbc47185586cfb95b73857741887266e371aa7071373c506","tests/test_artwork_layers.py":"bde5a49ff5617982a85e9a950519610680d821e6df42336c8826dc5dc19d049e","tests/test_artwork_priority.py":"9b466548e45e1147404f10dd95e2d6824646ae870023822ef7811b12d9cb3847","tests/test_batch_research.py":"beac12abab82ba157332424a983781eab2e6e40a4c7441d14c430195b2210846","tests/test_benchmark_contract.py":"01f0ec02650325501705085ba22927bd563492d94d55bb72272b345525a7a7e9","tests/test_composition_graph_audit.py":"f2d6d3638f49a4ee0bc49fb6c251fabd06c8a11aa8bc22601c4e1098e75db8c5","tests/test_composition_integrated.py":"0f27fd695efb4d52677bb4bf1a322c808981df6e69de003a84ff2e79dbf1dd0e","tests/test_corrections.py":"5e5bb899450b1b077e34bdc700bf4e71e9993e61428cc3d769ee06f5b772cf5b","tests/test_coverage_v3.py":"82c7b63227ade56ac1d043a4bff9276b170fac08c3eeaacc94891b6e6635bee3","tests/test_detection_v3.py":"95294bb85577452608654c40f8f81d2528b143966cf06c2dc0be2f8381b39bf8","tests/test_detector_recall_fix.py":"2970d83a4a68832daa2c5b0153195a6c409c1a391908e4dd4d890c51000819d0","tests/test_edge_cases.py":"5c8e8dd264d13036b99a49254cddf7b334e7c4f9c250b3b5d87d15c1c8dbc2a9","tests/test_import_v3.py":"40f2d5bb9df4aae48272aadc17f95727f4498ecaecb8b5bf8ee47c20b03d407d","tests/test_importer.py":"c5561c95ce6545e493f1c9cec9af5786fcb0519ce32bdbc8ad791fee54476e1d","tests/test_job_identity.py":"38cd728ee63416dcb4a96dd12151d9e93a2689afd487a906006da5893d019356","tests/test_jobs_v3.py":"cac17367613a728c1f452d9b2964ecdadee0ecd7e1fa55b3dd7afc8227febd03","tests/test_large_final_v3.py":"a194e0eb16a118352b039799986707b31e75357bfa84d8d26a0754c8475e0597","tests/test_pipeline.py":"3856e484fa7bbca73bda1b01201c278568963236e85330ccc669cefdaeeaf9d2","tests/test_projection_repair.py":"0397d048c0f97468316b619b6623046d26c0ea00abb3c993c43c69c6e8f2386f","tests/test_qa_risk.py":"58a4bec9e201499d08be598640586f20db28ef39e6f9c77d71e8e072c8472efb","tests/test_real_acceptance_v3.py":"d1a20d56b77b6f25890e315d2417a98e3016f8a56910e95fa3042bd4724f4880","tests/test_real_ch01_integrated.py":"4972a59a8e2198a6fa3bb067ca645b9bb39eab19d550ffed17d97169c665ca21","tests/test_real_regressions.py":"e8fe43cc40faedc7897284fd557df1dc8f7cb3ddab063cdf1c839fde8b8bd9db","tests/test_research_intake.py":"4013b6ad1813435f6982cd59864dbac25fe595930194534fbb6a90a36049daed","tests/test_review.py":"26f1cbc6f400adcf745da99fa5b8edee10152e12829c42aec6ca56e4814fd193","tests/test_review_job_snapshot.py":"68a826b35a5d98a24de45e8bce64a19ad10e1ad247fc29f3aab45be45ae4fb04","tests/test_review_risk.py":"2e315f34b76513a0eb650e07ce661da417cfd2aac4688f8db67cc3ad854e4842","tests/test_review_v3.py":"02f45663c43bc2999cc91c23b8dc29067b32e25ebcd87e6c880bddc6996be907","tests/test_source_tasks_v33.py":"af929b38b2eb9ec989bb81fdefb91b9e171ddb6cf3aeb63a7b946e96d6dd429b","tests/test_storage_v3.py":"77e03a96a80ab9a403f616082ca9a62b398b0903c2b04332f459e1aae8d28df2","tests/test_text_evidence_v33.py":"6ab2654d1c5d5c106f8d5da847be4dcc0e3573e079a7bf46226e61a7c1ec82ae","tests/test_trial_identity.py":"742293f74d80c7df9b8812c9b7e8caa0ad0decacf57a3016b11c5a22854bb663","tools/audit_real_files.py":"26634a9079da57864ab71ac206f2bee89054aa9f7574ef45cf212960e498eaf5","tools/compare_artwork_layers.py":"53fd413ecead25f66b587f9657f77f35e0472a1f48450cef1f6c0c94ef8c86b0","tools/compare_release.py":"d95c383256e8c452ebbf89299d4e68a0e49e95b246f59c2f2af41d866fa554fe","tools/compare_systemic_audit.py":"c42e7962262e8b87a19d28aa32fe3af0a72397de678c7d8130ef6aa06af2fcc0","tools/download_research_model.py":"e348090f84d51c4a7fd88cd8cb8479abf23deebc8e57c9b109d5a85a8ec3ffdf","tools/fetch_scene_layers.py":"430678e53e4ed54fc481bc1981a0e6bccef7e1b0f18e9420d1f946138f91b35a","tools/prepare_audit_corpus.py":"ffef71f3f39b0739fc69620f0f73b0d56b026a7033621ef8dd1f7462474f96e9","tools/rebuild_audit_fixtures.py":"93f0763f0d5a0523f7d188abbbabc19dc0559956253fffea1a889e74cd6885e9","tools/report_fixed_release.py":"a712199767d6d69db6994b44db36895db3f11beb012ba1092a1ea95244859566","tools/report_v3.py":"06781804f7ac793db6d97592f2a77d672d541de1cacb12ed3157540d77eb6632","tools/run_ch01_v33.py":"19fdfa1722b12f3cf3765e9eae2c891fd0f0e206b04dbb8a043f22c1eeeaa9a9","tools/run_composition_baseline.py":"338aace50068459016db5d42f56c3561b79fd0d28553931afa9ce82dac03bb5c","tools/stress_v3.py":"f204a9009c4c9d6731310c00676a5ef3996ee9a4ea6b6a99f0981e10860f74ce"}}
+\ No newline at end of file
+--- /dev/null
++++ b/CHANGELOG_AUDIT_ENGINEERING.md
+@@ -0,0 +1,11 @@
++# Unreleased audit engineering — 2026-11-28
++
++No new numbered app version or accepted default detector is released.
++
++Implemented a new two-scale overlapping-view composition graph with separate learned panel/bubble/text/SFX masks, constrained scene associations, native source-pixel support across predicted frame boundaries, retained alternatives, and explicit source-only review. Added source-local unclassified-content auditing and crop-cut diagnostics; normal internal technical seams are not cut warnings.
++
++Added research CLI commands, pinned optional model download, checked atomic inference checkpoints, input/chapter/model/code/library identity, pause/cancel/resume, immutable research rasters and actual public-file checksum repair. Added explicit human-reference mask evaluation, audit fixture/corpus preparation, fresh unchanged-baseline comparison tools and regression tests. Production source integrity, immutable history, manual review/corrections, batch processing and existing detector remain preserved.
++
++Fresh real testing used all ten currently available CH01 original strips, S0020–S0029. The new native stage recovers a helmet tip missed by the learned-frame ablation; baseline already retained it. New hypotheses separate one compound layout but still retain too much dialogue/exterior area and merge other scenes. Thirteen of nineteen hypotheses require source-only review. No overall artwork-first accuracy improvement or full/held-out multi-chapter acceptance is established. Reported quality metrics remain N/A with zero human-approved reference labels.
++
++Read AUDIT_EVALUATION_REPORT.md and AUDIT_TEST_RESULTS.md. BUILD_IDENTITY.json / unreleased_changes.patch distinguish this snapshot from the older 353,161-byte research ZIP. Historical reports in the source archive are not fresh test evidence for this implementation.
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,9 @@
++# Unreleased audit implementation — 2026-11-28
++
++This snapshot adds the new composition graph and native-boundary experiment. Read [AUDIT_IMPLEMENTATION.md](AUDIT_IMPLEMENTATION.md), [AUDIT_EVALUATION_REPORT.md](AUDIT_EVALUATION_REPORT.md) and [AUDIT_TEST_RESULTS.md](AUDIT_TEST_RESULTS.md). It is not the earlier research ZIP. The new experiment has visible remaining failures; no production release or default-detector replacement is claimed.
++
++The following earlier documentation is historical context.
++
+ # Unreleased general-purpose redesign foundation
+ 
+ Read [GENERAL_REDESIGN.md](GENERAL_REDESIGN.md) for the new corpus/annotation/evaluation workflow, model feasibility trial, multi-chapter queue and handoff contracts. The default detector has **not** been replaced or accepted. No numbered release or production-readiness claim is made. CH01/CH05 are development data; unseen-chapter and cross-style quality remain untested.
+--- /dev/null
++++ b/benchmark_spec/composition_graph_config.json
+@@ -0,0 +1,32 @@
++{
++  "schema": "composition-graph-native-evidence-1",
++  "model_repo": "chiqui7/yolo11-manga-seg",
++  "model_revision": "7f5f5c0464f2eeb57282f16da760eb8828a8716a",
++  "model_file": "yolo11s-seg.onnx",
++  "model_sha256": "d87389af4350954143a216bcfe40fd2ad93312cb136534e6073c9c740d98b646",
++  "model_size": 41227478,
++  "confidence": 0.25,
++  "nms_iou": 0.45,
++  "model_long_edge": 1024,
++  "mask_grid": 4,
++  "view_width_ratios": [
++    2.5,
++    5.0
++  ],
++  "overlap": 0.5,
++  "match_iou": 0.5,
++  "match_containment": 0.8,
++  "minimum_shared_cells": 20,
++  "crop_padding": 4,
++  "native_context_margin": 96,
++  "canvas_color_tolerance": 28,
++  "native_component_link_radius": 2,
++  "minimum_scene_pixels": 800,
++  "optional_confidence": 0.5,
++  "unexplained_min_cells": 200,
++  "max_mask_cells": 32000000,
++  "cpu_threads": 2,
++  "release_allowed": false,
++  "quality_labels_available": 0,
++  "protocol": "Frozen before new model inference. No source IDs or audit boxes enter detector. CH01 audit is development, not holdout."
++}
+--- a/manga_tool/benchmark/__main__.py
++++ b/manga_tool/benchmark/__main__.py
+@@ -24,6 +24,12 @@
+     freeze=sub.add_parser('freeze-labels');freeze.add_argument('dataset',type=Path);freeze.add_argument('--version',required=True);freeze.add_argument('--amendment');freeze.add_argument('-o','--output',type=Path,required=True)
+     exhaustive=sub.add_parser('confirm-exhaustive');exhaustive.add_argument('dataset',type=Path);exhaustive.add_argument('--chapter',required=True);exhaustive.add_argument('--reviewer',required=True);exhaustive.add_argument('--human-confirm-entire-chapter-inspected',action='store_true')
+     handoff=sub.add_parser('export-contract');handoff.add_argument('workspace',type=Path);handoff.add_argument('-o','--output',required=True,type=Path)
++    scene=sub.add_parser('composition-trial',help='Unreleased multiscale composition graph with native artwork evidence')
++    scene.add_argument('dataset',type=Path);scene.add_argument('-o','--output',type=Path,required=True)
++    scene.add_argument('--weights',type=Path,required=True);scene.add_argument('--config',type=Path,required=True)
++    scene.add_argument('--chapters',nargs='+');scene.add_argument('--no-export',action='store_true')
++    scene_score=sub.add_parser('composition-score',help='Reference-gated artwork geometry/mask evaluation')
++    scene_score.add_argument('dataset',type=Path);scene_score.add_argument('--gold',type=Path);scene_score.add_argument('--pred',type=Path,required=True);scene_score.add_argument('-o','--output',type=Path,required=True)
+     args=parser.parse_args(argv)
+     from .dataset import atomic_json,load_dataset
+     from .annotations import AnnotationStore
+@@ -37,6 +43,14 @@
+             url=f'http://127.0.0.1:{args.port}'
+             if not args.no_browser:threading.Timer(.8,lambda:webbrowser.open(url)).start()
+             print(url,flush=True);create_annotation_app(args.dataset).run(host='127.0.0.1',port=args.port,debug=False,threaded=True)
++        elif args.command=='composition-trial':
++            from .scene_experiment import run
++            value=run(args.dataset,args.output,args.weights,args.config,args.chapters,not args.no_export)
++            print(json.dumps({'output':str(args.output),'status':value.get('status','COMPLETE_UNVERIFIED'),'seconds':value.get('seconds'),'actual_accuracy':None,'production_ready':False}))
++        elif args.command=='composition-score':
++            from .scene_evaluate import score_scene_trial
++            data=load_dataset(args.dataset,True);gold=json.loads(args.gold.read_text()) if args.gold else AnnotationStore(args.dataset).export()
++            result=score_scene_trial(data,gold,json.loads(args.pred.read_text()));atomic_json(args.output,result);print(json.dumps(result,indent=2))
+         elif args.command=='trial':
+             from .trial import run_trial
+             if args.candidate!='baseline' and not args.weights:
+--- /dev/null
++++ b/manga_tool/benchmark/audit_seam_guard.py
+@@ -0,0 +1,54 @@
++"""Conservative diagnostic guardrail, not a detector or an auto-cropper.
++
++Given consecutive *original* source strips, flag likely continuous illustration
++at the technical seam. A warning means *inspect and possibly expand context*;
++it does not prove these two strips form one composition and must not trigger
++an automatic merge. Pixel values are never modified.
++"""
++from __future__ import annotations
++import numpy as np
++
++
++def seam_evidence(last_strip, next_strip, band=40):
++    a=np.asarray(last_strip,dtype=np.uint8)
++    b=np.asarray(next_strip,dtype=np.uint8)
++    if a.ndim!=3 or b.ndim!=3 or a.shape[2]!=3 or b.shape[2]!=3:
++        raise ValueError('RGB image arrays required')
++    if a.shape[1]!=b.shape[1] or a.shape[1]<100 or min(a.shape[0],b.shape[0])<band+2:
++        raise ValueError('source strips need same native width and sufficient height')
++    band=min(band,a.shape[0],b.shape[0])
++    last=a[-band:].astype(np.int16);first=b[:band].astype(np.int16)
++    # Absolute seam color change. JPEG tiles can have small compression jitter.
++    diff=np.abs(a[-1].astype(np.int16)-b[0].astype(np.int16)).mean(axis=1)
++    q90=float(np.quantile(diff,.90))
++    # Textured art can change sharply between adjacent native rows. Compare
++    # seam discontinuity to the local native row-to-row variation to avoid
++    # rejecting high-contrast continuous hatch/line patterns.
++    top=a[-12:].astype(np.int16)
++    bottom=b[:12].astype(np.int16)
++    internal=np.concatenate((np.abs(np.diff(top,axis=0)).mean(axis=2),
++                             np.abs(np.diff(bottom,axis=0)).mean(axis=2)),axis=0)
++    local_q90=float(np.median(np.quantile(internal,.9,axis=1)))
++    # Detect actual crossing picture structure rather than an empty black/white
++    # page band. Combined gray gradient densities require BOTH horizontal and
++    # vertical image structure. Not sufficient alone to call it a single panel.
++    g=np.concatenate((last,first),axis=0).mean(axis=2)
++    dx=float((np.abs(np.diff(g,axis=1))>18).mean())
++    dy=float((np.abs(np.diff(g,axis=0))>18).mean())
++    activity=bool(dx>.035 and dy>.055 and g.std()>18)
++    continuous=bool(q90<=max(40,2*local_q90+8) and activity)
++    return {'possible_illustration_across_strip_seam':continuous,
++            'seam_color_change_90pct':round(q90,2),
++            'local_native_row_change_90pct':round(local_q90,2),
++            'horizontal_ink_edge_fraction':round(dx,4),
++            'vertical_ink_edge_fraction':round(dy,4),
++            'diagnostic_only':True}
++
++
++def crop_needs_prior_strip_context(candidate_source_y0, previous_strip, current_strip):
++    """Boundary-first warning; only relevant to crops that begin at y=0."""
++    if candidate_source_y0>3:return {'needs_review':False,'reason':'crop_not_at_start_of_source_strip'}
++    evidence=seam_evidence(previous_strip,current_strip)
++    return {'needs_review':evidence['possible_illustration_across_strip_seam'],
++            'reason':'candidate_touches_technical_strip_edge_with_possible_continuation' if evidence['possible_illustration_across_strip_seam'] else 'no_high_confidence_continuation',
++            **evidence}
+--- /dev/null
++++ b/manga_tool/benchmark/composition_graph.py
+@@ -0,0 +1,112 @@
++"""Chapter-wide composition hypotheses plus independent native-pixel evidence.
++
++No face/person targeting, assumed 1280px artwork boundaries, generative pixels,
++optional-text box expansion, or automatic human approval. Native evidence is a
++fallible aid; frame masks do not establish complete illustrated compositions.
++"""
++import math
++import cv2
++import numpy as np
++from .scene_layers import Mask,compact,intersection
++
++
++def area(box):return max(0,box[2]-box[0])*max(0,box[3]-box[1])
++
++
++def overlap(a,b):return max(0,min(a[2],b[2])-max(a[0],b[0]))*max(0,min(a[3],b[3])-max(a[1],b[1]))
++
++
++def groups(observations,cfg):
++    panels=[o for o in observations if o['category']=='panel'];parent=list(range(len(panels)));members={i:{i} for i in parent};edges=[];conflicts=[]
++    def root(i):
++        while parent[i]!=i:parent[i]=parent[parent[i]];i=parent[i]
++        return i
++    for i,a in enumerate(panels):
++        for j in range(i+1,len(panels)):
++            b=panels[j]
++            if a['view_id']==b['view_id'] or not overlap(a['view_box'],b['view_box']):continue
++            common=[max(a['view_grid'][0],b['view_grid'][0]),max(a['view_grid'][1],b['view_grid'][1]),min(a['view_grid'][2],b['view_grid'][2]),min(a['view_grid'][3],b['view_grid'][3])]
++            aa,bb=a['mask'].crop(common),b['mask'].crop(common)
++            if aa is None or bb is None:continue
++            n=intersection(aa,bb)
++            if n<cfg['minimum_shared_cells']:continue
++            iou=n/(aa.pixels+bb.pixels-n);contain=n/min(aa.pixels,bb.pixels)
++            if iou>=cfg['match_iou'] and contain>=cfg['match_containment']:edges.append((iou,contain,i,j))
++    for iou,contain,i,j in sorted(edges,reverse=True):
++        a,b=root(i),root(j)
++        if a==b:continue
++        if {panels[k]['view_id'] for k in members[a]}&{panels[k]['view_id'] for k in members[b]}:
++            conflicts.append({'left':panels[i]['id'],'right':panels[j]['id'],'reason':'distinct_scene_instances_coexist_in_same_view'});continue
++        parent[b]=a;members[a]|=members.pop(b)
++    return [[panels[k] for k in sorted(ids)] for ids in members.values()],conflicts
++
++
++def consensus(parts,cfg):
++    box=[min(p['mask'].bounds[0] for p in parts),min(p['mask'].bounds[1] for p in parts),max(p['mask'].bounds[2] for p in parts),max(p['mask'].bounds[3] for p in parts)]
++    if area(box)>cfg['max_mask_cells']:raise ValueError('Composition mask exceeds research memory budget; retain ordered source-range task')
++    shape=(box[3]-box[1],box[2]-box[0]);votes=np.zeros(shape,np.uint16);visible=np.zeros(shape,np.uint16)
++    for p in parts:
++        m=p['mask'];x,y,xx,yy=m.bounds;votes[y-box[1]:yy-box[1],x-box[0]:xx-box[0]]+=m.data
++        a,b,c,d=max(box[0],p['view_grid'][0]),max(box[1],p['view_grid'][1]),min(box[2],p['view_grid'][2]),min(box[3],p['view_grid'][3])
++        visible[b-box[1]:d-box[1],a-box[0]:c-box[0]]+=1
++    # Each view votes only within its real field of view; missing rows are not zero evidence.
++    required=np.maximum(1,visible//2+1);stable=(votes>=required)&(votes>0)
++    core=compact(stable,box[:2]);union=compact(votes>0,box[:2])
++    return core,union,{'union_cells':union.pixels,'stable_cells':core.pixels,'disagreement_cells':union.pixels-core.pixels}
++
++
++def raster(mask,roi,grid):
++    """Nearest-cell diagnostic only. Original image pixels are never resampled."""
++    xs=np.arange(roi[0],roi[2])//grid-mask.bounds[0];ys=np.arange(roi[1],roi[3])//grid-mask.bounds[1]
++    vx=(xs>=0)&(xs<mask.data.shape[1]);vy=(ys>=0)&(ys<mask.data.shape[0]);out=np.zeros((roi[3]-roi[1],roi[2]-roi[0]),bool)
++    if vx.any() and vy.any():out[np.ix_(vy,vx)]=mask.data[np.ix_(ys[vy],xs[vx])]
++    return out
++
++
++def native_composition(reader,scene,optional,cfg,alternative=None):
++    """All connected illustration support, not just the largest/face component.
++
++    Optional masks affect geometry evidence, not the saved RGB. Disconnected
++    components seeded anywhere in the scene remain part of the composition.
++    A large change, open continuation or scene conflict is withheld for review.
++    """
++    grid=cfg['mask_grid'];pad=cfg['crop_padding'];b=[max(0,scene.bounds[0]*grid),max(0,scene.bounds[1]*grid),min(reader.width,scene.bounds[2]*grid),min(reader.height,scene.bounds[3]*grid)]
++    margin=cfg['native_context_margin'];roi=[max(0,b[0]-margin),max(0,b[1]-margin),min(reader.width,b[2]+margin),min(reader.height,b[3]+margin)]
++    if area(roi)>12000000:return {'bounds':b,'source_review_only':True,'flags':['NATIVE_ANALYSIS_BUDGET_SOURCE_REVIEW'],'evidence':{}}
++    with reader.render(roi) as im:rgb=np.asarray(im.convert('RGB'))
++    original=raster(scene,roi,grid);negative=np.zeros(original.shape,bool)
++    for p in optional:
++        if p['confidence']>=cfg['optional_confidence'] and overlap([v*grid for v in p['mask'].bounds],roi):negative|=raster(p['mask'],roi,grid)
++    border=np.concatenate((rgb[:4].reshape(-1,3),rgb[-4:].reshape(-1,3),rgb[:,:4].reshape(-1,3),rgb[:,-4:].reshape(-1,3)))
++    quant=border//16;colors,counts=np.unique(quant,axis=0,return_counts=True);canvas=colors[counts.argmax()]*16+8
++    foreground=np.max(np.abs(rgb.astype(np.int16)-canvas),axis=2)>cfg['canvas_color_tolerance']
++    # Retain non-optional native painting connected to ANY seed in the scene.
++    # Exclusion is geometric only; no pixels are ever painted or made transparent.
++    feature=foreground&~negative;radius=cfg['native_component_link_radius'];kernel=np.ones((radius*2+1,radius*2+1),np.uint8)
++    linked=cv2.dilate(feature.astype(np.uint8),kernel);count,labels,stats,_=cv2.connectedComponentsWithStats(linked,8)
++    primary=np.unique(labels[feature&original]);primary=primary[primary>0]
++    disputed=raster(alternative,roi,grid) if alternative is not None else original
++    seeded=np.unique(labels[feature&(original|disputed)]);seeded=seeded[seeded>0];keep=np.isin(labels,seeded)&feature
++    extra_components=set(map(int,seeded))-set(map(int,primary))
++    points=np.argwhere(keep);flags=['UNVERIFIED_COMPLETE_COMPOSITION','NATIVE_SUPPORT_IS_NOT_SEMANTIC_GOLD'];metadata=False
++    if extra_components:
++        metadata=True;flags.append('DISPUTED_NONOPTIONAL_COMPONENT_RETAINED_FOR_REVIEW')
++    if len(points)<cfg['minimum_scene_pixels']:
++        return {'bounds':b,'source_review_only':True,'flags':flags+['INSUFFICIENT_NONOPTIONAL_ILLUSTRATION_EVIDENCE'],'evidence':{'native_support_pixels':len(points)}}
++    y,x=points.min(axis=0);yy,xx=points.max(axis=0)+1
++    bounds=[max(0,int(x)+roi[0]-pad),max(0,int(y)+roi[1]-pad),min(reader.width,int(xx)+roi[0]+pad),min(reader.height,int(yy)+roi[1]+pad)]
++    lost=original&foreground&~negative&~keep
++    # This should be zero by construction, but it checks the actual native support,
++    # not an exported PNG hash. Human essential-content retention is separate.
++    if lost.any():metadata=True;flags.append('NATIVE_SCENE_SUPPORT_NOT_CONTAINED')
++    if ((x==0 and roi[0]>0) or (y==0 and roi[1]>0) or (xx==rgb.shape[1] and roi[2]<reader.width) or (yy==rgb.shape[0] and roi[3]<reader.height)):
++        metadata=True;flags.append('NATIVE_CONTINUATION_OUTSIDE_ANALYSIS_CONTEXT')
++    if overlap(bounds,b)<area(b)*.65:
++        metadata=True;flags.append('LARGE_FRAMING_CHANGE_KEEP_SOURCE_ALTERNATIVE')
++    paint_bounds=[int(x)+roi[0],int(y)+roi[1],int(xx)+roi[0],int(yy)+roi[1]]
++    if overlap(paint_bounds,b)<area(paint_bounds):flags.append('NATIVE_PAINT_EXTENDS_PREDICTED_FRAME')
++    if negative[int(y):int(yy),int(x):int(xx)].any():flags.append('EMBEDDED_OPTIONAL_CONTENT_REMAINS_IN_RECTANGLE')
++    padded=np.pad(keep,((0,(-keep.shape[0])%grid),(0,(-keep.shape[1])%grid)))
++    sampled=padded.reshape(padded.shape[0]//grid,grid,padded.shape[1]//grid,grid).any(axis=(1,3))
++    native_mask=compact(sampled,[roi[0]//grid,roi[1]//grid])
++    return {'bounds':bounds,'source_review_only':metadata,'flags':flags,'native_support_hypothesis':native_mask.record() if native_mask else None,'evidence':{'model_bounds':b,'analysis_bounds':roi,'native_support_pixels':int(keep.sum()),'native_support_lost_pixels':int(lost.sum()),'canvas_color_hypothesis':canvas.tolist(),'optional_geometry_pixels':int(negative.sum()),'frame_area':area(b),'crop_area':area(bounds),'all_seeded_components_retained':len(seeded),'semantic_completeness':'UNESTABLISHED'}}
+--- /dev/null
++++ b/manga_tool/benchmark/scene_cut_risk.py
+@@ -0,0 +1,21 @@
++"""Diagnostic-only native strip-boundary cuts; ordinary internal seams are fine."""
++from PIL import Image
++import numpy as np
++from .audit_seam_guard import seam_evidence
++from .dataset import source_path
++
++
++def technical_cut_risks(dataset,chapter,bounds):
++    risks=[];sources=chapter['source_files']
++    for a,b in zip(sources,sources[1:]):
++        seam=b['y0'];sides=[name for name,y in [('top',bounds[1]),('bottom',bounds[3])] if abs(y-seam)<=3]
++        if not sides:continue
++        if a['width']!=b['width'] or b.get('discontinuity_before'):
++            risks.append({'seam_y':seam,'sides':sides,'needs_review':True,'reason':'source_discontinuity_unknown_alignment'});continue
++        with Image.open(source_path(dataset,chapter['chapter_id'],a)) as aa,Image.open(source_path(dataset,chapter['chapter_id'],b)) as bb:
++            left,right=bounds[0],min(bounds[2],aa.width,bb.width)
++            top=np.asarray(aa.crop((left,max(0,aa.height-80),right,aa.height)).convert('RGB'));bottom=np.asarray(bb.crop((left,0,right,min(80,bb.height))).convert('RGB'))
++        try:detail=seam_evidence(top,bottom)
++        except ValueError:detail={'possible_illustration_across_strip_seam':None,'needs_review':True,'reason':'insufficient_native_band_for_seam_diagnostic'}
++        risks.append({'seam_y':seam,'sides':sides,'source_ids':[a['source_id'],b['source_id']],'needs_review':detail.get('needs_review',bool(detail['possible_illustration_across_strip_seam'])),'diagnostic_only':True,**detail})
++    return risks
+--- /dev/null
++++ b/manga_tool/benchmark/scene_evaluate.py
+@@ -0,0 +1,51 @@
++"""Only explicit human artwork polygons can establish semantic mask agreement."""
++import numpy as np
++from PIL import Image,ImageDraw
++from .scene_layers import Mask
++from .score import evaluate
++
++
++def mask_iou(reference,mask,grid):
++    polygons=[p['polygon'] for p in reference.get('layers',[]) if p['kind']=='artwork']
++    if not polygons:return None
++    b=reference['bounds'];p=[v*grid for v in mask.bounds];box=[min(b[0],p[0]),min(b[1],p[1]),max(b[2],p[2]),max(b[3],p[3])]
++    if box[2]-box[0]>20000:raise ValueError('Reference exceeds evaluation tile width budget')
++    xs=np.arange(box[0],box[2])//grid-mask.bounds[0];vx=(xs>=0)&(xs<mask.data.shape[1]);inter=union=required=0
++    for y in range(box[1],box[3],256):
++        end=min(y+256,box[3]);gold=Image.new('1',(box[2]-box[0],end-y));draw=ImageDraw.Draw(gold)
++        for poly in polygons:draw.polygon([(x-box[0],yy-y) for x,yy in poly],fill=1)
++        ys=np.arange(y,end)//grid-mask.bounds[1];vy=(ys>=0)&(ys<mask.data.shape[0]);pred=np.zeros((end-y,box[2]-box[0]),bool)
++        if vx.any() and vy.any():pred[np.ix_(vy,vx)]=mask.data[np.ix_(ys[vy],xs[vx])]
++        a=np.asarray(gold,bool);inter+=int((a&pred).sum());union+=int((a|pred).sum());required+=int(a.sum())
++    return {'iou':inter/union if union else None,'reference_retention':inter/required if required else None,'native_grid_step':grid,'reference_pixels':required,'intersection_pixels':inter,'scope':'Human artwork polygons vs predicted native-support hypothesis, not approval.'}
++
++
++def score_scene_trial(dataset,gold,prediction):
++    converted={'dataset_sha256':prediction['dataset_sha256'],'chapters':[]}
++    for c in prediction['chapters']:
++        out=[]
++        for p in c['outputs']:
++            if p.get('human_approved'):raise ValueError('Inferred composition cannot approve itself')
++            for name in ['scene_mask','union_mask','artwork_support_hypothesis']:
++                if p.get(name):Mask.read(p[name])
++            # Existing scorer's exported channel is a hypothetical geometry
++            # comparison only. All real files remain UNVERIFIED proposals.
++            out.append({**p,'status':'needs_review' if p['metadata_only'] else 'exported'})
++        converted['chapters'].append({'chapter_id':c['chapter_id'],'outputs':out,'review_tasks':c.get('review_tasks',[])})
++    result=evaluate(dataset,gold,converted);masks=[]
++    for c in gold.get('chapters',[]):
++        scores=next((p for p in result['chapters'] if p['chapter_id']==c['chapter_id']),{})
++        predictions=next((p for p in prediction['chapters'] if p['chapter_id']==c['chapter_id']),{'outputs':[]})
++        matches={i['artwork_id']:i for i in scores.get('instances',[])}
++        for a in c.get('annotations',[]):
++            if a.get('verified') is not True or a.get('kind')!='artwork':continue
++            ids=matches.get(a['id'],{}).get('matching_crop_ids',[])
++            if len(ids)!=1:continue
++            p=next(p for p in predictions['outputs'] if p['id']==ids[0])
++            if not p.get('artwork_support_hypothesis'):continue
++            metric=mask_iou(a,Mask.read(p['artwork_support_hypothesis']),p['mask_grid'])
++            if metric is not None:masks.append({'chapter_id':c['chapter_id'],'artwork_id':a['id'],'proposal_id':p['id'],**metric})
++    result.update(mask_comparisons=masks,mean_artwork_mask_iou=sum(m['iou'] for m in masks)/len(masks) if masks else None,
++                  evaluation_scope='Unverified hypothesis geometry and explicit human reference masks only; not application artwork approval.')
++    result['release_gate']['status']='BLOCKED'
++    return result
+--- /dev/null
++++ b/manga_tool/benchmark/scene_experiment.py
+@@ -0,0 +1,188 @@
++"""Opt-in unreleased whole-composition experiment; default app is unchanged."""
++import argparse
++import hashlib
++import json
++import math
++import os
++import re
++from pathlib import Path
++import shutil
++import tempfile
++import time
++
++import cv2
++import numpy as np
++from PIL import Image
++from ..chapter import Chapter
++from ..storage import resource_usage
++from .dataset import atomic_json,file_hash,fingerprint,load_dataset,source_path,source_regions,valid_box
++from .scene_layers import Mask,SceneModel,intersection
++from .scene_cut_risk import technical_cut_risks
++from .composition_graph import groups,consensus,native_composition,overlap,area,raster
++
++
++def config_value(path):
++    cfg=json.loads(Path(path).read_text())
++    if cfg['schema']!='composition-graph-native-evidence-1' or cfg['mask_grid']!=4:raise ValueError('Unknown experiment/grid contract')
++    if not 0<cfg['confidence']<1 or not 0<cfg['overlap']<.9 or not 0<cfg['match_iou']<=1 or not 0<cfg['match_containment']<=1:raise ValueError('Invalid inference configuration')
++    if not cfg['view_width_ratios'] or any(not 1<=r<=10 for r in cfg['view_width_ratios']):raise ValueError('Invalid bounded analysis-view size')
++    if not 1<=cfg['cpu_threads']<=8 or cfg['max_mask_cells']>32000000:raise ValueError('Invalid research resource budget')
++    return cfg
++
++
++def atomic_copy(source,destination):
++    destination=Path(destination);destination.parent.mkdir(parents=True,exist_ok=True)
++    fd,tmp=tempfile.mkstemp(prefix=destination.name+'.',suffix='.tmp',dir=destination.parent)
++    try:
++        with os.fdopen(fd,'wb') as out,Path(source).open('rb') as stream:shutil.copyfileobj(stream,out);out.flush();os.fsync(out.fileno())
++        os.replace(tmp,destination)
++    finally:Path(tmp).unlink(missing_ok=True)
++
++
++def project_crop(reader,record,root):
++    """Checksummed immutable raster + repairable public proposal; never approved."""
++    root=Path(root);path=root/'proposals'/(record['id']+'.png');meta=root/'exports'/(record['id']+'.json');meta.parent.mkdir(exist_ok=True)
++    identity={'bounds':record['bounds'],'source_regions':record['source_regions']}
++    if record['metadata_only']:
++        # Hide a stale public proposal only, preserving every immutable revision.
++        path.unlink(missing_ok=True);return None
++    saved=json.loads(meta.read_text()) if meta.exists() else None
++    if saved and saved['identity']==identity:
++        if not re.fullmatch(r'[0-9a-f]{64}',saved.get('sha256','')):raise ValueError('Invalid saved revision fingerprint')
++        revision=root/'revisions'/(saved['sha256']+'.png')
++        if revision.exists() and file_hash(revision)==saved['sha256']:
++            if not path.exists() or file_hash(path)!=saved['sha256']:atomic_copy(revision,path)
++            return {**saved,'projection':str(path.relative_to(root))}
++        raise ValueError('Immutable research revision damaged/missing; original sources and valid history retained. Use a new experiment export folder.')
++    root.joinpath('revisions').mkdir(exist_ok=True);temporary=root/'revisions'/(record['id']+'.pending.png')
++    reader.save_png(record['bounds'],temporary);sha=file_hash(temporary);revision=root/'revisions'/(sha+'.png')
++    try:
++        if revision.exists():
++            if file_hash(revision)!=sha:raise ValueError('Immutable revision content address is damaged')
++        else:os.replace(temporary,revision)
++    finally:temporary.unlink(missing_ok=True)
++    saved={'identity':identity,'sha256':sha,'status':'UNVERIFIED_PROPOSAL','human_approved':False}
++    atomic_json(meta,saved);atomic_copy(revision,path)
++    return {**saved,'projection':str(path.relative_to(root))}
++
++
++def control(root):
++    path=Path(root)/'control.json'
++    state=json.loads(path.read_text()).get('action','run') if path.exists() else 'run'
++    if state not in {'run','pause','cancel'}:raise ValueError('Unknown experiment control action')
++    return state
++
++
++def coverage_tasks(reader,chapter,outputs,layers,cfg):
++    """Source-local unknown-feature audit, never counted as artwork recall."""
++    tasks=[];grid=cfg['mask_grid']
++    for s in chapter['source_files']:
++        roi=[0,s['y0'],s['width'],s['y1']]
++        with reader.render(roi) as im:
++            rgb=np.asarray(im.resize((math.ceil(im.width/grid),math.ceil(im.height/grid)),Image.Resampling.BOX).convert('RGB'))
++        gray=cv2.cvtColor(rgb,cv2.COLOR_RGB2GRAY);gx=cv2.Sobel(gray,cv2.CV_32F,1,0);gy=cv2.Sobel(gray,cv2.CV_32F,0,1)
++        feature=(np.abs(gx)+np.abs(gy)>60);explained=np.zeros(feature.shape,bool);optional=np.zeros(feature.shape,bool)
++        for p in outputs:
++            if not overlap(p['bounds'],roi) or not p.get('scene_mask'):continue
++            m=Mask.read(p['scene_mask']);a=raster(m,roi,grid)
++            # The native raster can be larger than the coarse grid by <=3 pixels.
++            small=cv2.resize(a.astype(np.uint8),(feature.shape[1],feature.shape[0]),interpolation=cv2.INTER_NEAREST)>0
++            explained|=small
++        for p in layers:
++            if p['category']=='panel' or p['confidence']<cfg['optional_confidence'] or not overlap(p['model_box'],roi):continue
++            a=raster(p['mask'],roi,grid);optional|=cv2.resize(a.astype(np.uint8),(feature.shape[1],feature.shape[0]),interpolation=cv2.INTER_NEAREST)>0
++        unknown=feature&~explained&~optional
++        count,labels,stats,_=cv2.connectedComponentsWithStats(cv2.dilate(unknown.astype(np.uint8),np.ones((5,5),np.uint8)),8)
++        for n in range(1,count):
++            x,y,w,h,_=map(int,stats[n]);pixels=int((unknown&(labels==n)).sum())
++            if pixels<cfg['unexplained_min_cells']:continue
++            b=[max(0,x*grid-16),max(0,s['y0']+y*grid-16),min(reader.width,(x+w)*grid+16),min(reader.height,s['y0']+(y+h)*grid+16)]
++            tasks.append({'id':f'{chapter["chapter_id"]}_{s["source_id"]}_UNKNOWN_{n}','bounds':b,'source_regions':source_regions(chapter,b),'status':'needs_review','human_approved':False,'kind':'unclassified_visible_content','feature_cells':pixels,'reason':'Visible source structure outside predicted scene/optional layers. Could be missed drawing, lettering or noise; not verified missing artwork.'})
++    return tasks
++
++
++def run(dataset_path,destination,weights,config_path,chapters=None,export=True,model_factory=SceneModel):
++    data=load_dataset(dataset_path,True);cfg=config_value(config_path);root=Path(destination).resolve()
++    for c in data['chapters']:
++        if not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',c['chapter_id']):raise ValueError('Unsafe experiment chapter ID')
++        for source in c.get('source_files',[]):
++            if source_path(data,c['chapter_id'],source).resolve().is_relative_to(root):raise ValueError('Experiment output must not contain original sources')
++    root.mkdir(parents=True,exist_ok=True)
++    available={c['chapter_id'] for c in data['chapters'] if c.get('available') and c['split']=='development'}
++    if chapters and set(chapters)-available:raise ValueError('Requested chapter unavailable or reserved as held-out; not processed by development runner')
++    code={name:file_hash(Path(__file__).with_name(name)) for name in ['scene_experiment.py','scene_layers.py','composition_graph.py','scene_cut_risk.py','audit_seam_guard.py','dataset.py']}
++    identity={'dataset_sha256':data['dataset_sha256'],'model_sha256':file_hash(weights),'config':cfg,'code':code,'opencv':cv2.__version__,'pillow':Image.__version__,'numpy':np.__version__,'chapters':sorted(chapters or available),'export':bool(export)}
++    digest=fingerprint(identity);marker=root/'experiment.json'
++    if marker.exists() and json.loads(marker.read_text())!={**identity,'run_sha256':digest}:raise ValueError('Changed chapter/input/source/settings/model/code; use a new experiment directory')
++    if identity['model_sha256']!=cfg['model_sha256']:raise ValueError('Wrong model hash')
++    atomic_json(marker,{**identity,'run_sha256':digest});start=time.monotonic();model=None;results=[];timings={'inference':0.,'association':0.,'native_analysis':0.,'coverage':0.,'export':0.};fresh=cached=0
++    for c in data['chapters']:
++        cid=c['chapter_id']
++        if cid not in identity['chapters']:continue
++        sources=[dict(s,id=s['source_id'],path=str(source_path(data,cid,s)),mode='RGB') for s in c['source_files']];reader=Chapter('/',sources)
++        if reader.mixed_widths or any(s.get('discontinuity_before') for s in sources):
++            results.append({'chapter_id':cid,'outputs':[],'status':'SOURCE_ALIGNMENT_REVIEW_REQUIRED','review_tasks':[{'bounds':[0,0,reader.width,reader.height],'source_regions':source_regions(c,[0,0,reader.width,reader.height]),'human_approved':False,'status':'needs_review','reason':'No invented alignment across different widths or known source gaps.'}]});continue
++        observations=[];view_count=0
++        for scale_index,ratio in enumerate(cfg['view_width_ratios']):
++            height=round(reader.width*ratio/32)*32;step=round(height*(1-cfg['overlap'])/cfg['mask_grid'])*cfg['mask_grid']
++            for y in range(0,reader.height,step):
++                action=control(root)
++                if action!='run':
++                    atomic_json(root/'progress.json',{'phase':{'pause':'PAUSED','cancel':'CANCELLED'}[action],'completed_views':view_count,'run_sha256':digest,'human_approved':False});return {'status':{'pause':'PAUSED','cancel':'CANCELLED'}[action],'run_sha256':digest,'production_ready':False}
++                box=[0,y,reader.width,min(reader.height,y+height)];vid=f'{cid}_L{scale_index}_Y{y:08d}';path=root/'windows'/(vid+'.json')
++                if path.exists():
++                    value=json.loads(path.read_text())
++                    if value['run_sha256']!=digest or value['bounds']!=box or fingerprint(value['observations'])!=value['payload_sha256']:raise ValueError('Corrupt/mismatched window checkpoint')
++                    found=[dict(p,mask=Mask.read(p['mask'])) for p in value['observations']];cached+=1
++                else:
++                    if model is None:model=model_factory(weights,cfg)
++                    t=time.monotonic()
++                    with reader.render(box) as im:found=model.predict(im,box,vid)
++                    timings['inference']+=time.monotonic()-t;fresh+=1
++                    records=[dict(p,mask=p['mask'].record()) for p in found];atomic_json(path,{'run_sha256':digest,'bounds':box,'source_regions':source_regions(c,box),'observations':records,'payload_sha256':fingerprint(records)})
++                observations.extend(found);view_count+=1;atomic_json(root/'progress.json',{'phase':'INFERENCE','chapter_id':cid,'completed_views':view_count,'run_sha256':digest,'human_approved':False})
++                if box[3]==reader.height:break
++        t=time.monotonic();tracks,conflicts=groups(observations,cfg);timings['association']+=time.monotonic()-t;optional=[p for p in observations if p['category']!='panel'];outputs=[]
++        for parts in tracks:
++            uid=fingerprint(sorted(p['id'] for p in parts))[:12];anchor=[min(p['model_box'][0] for p in parts),min(p['model_box'][1] for p in parts),max(p['model_box'][2] for p in parts),max(p['model_box'][3] for p in parts)];flags=[];only=False
++            try:core,union,votes=consensus(parts,cfg)
++            except ValueError:
++                core=union=None;votes={};only=True;flags.append('COMPOSITION_BUDGET_SOURCE_RANGE_REVIEW')
++            t=time.monotonic();detail=native_composition(reader,core,optional,cfg,alternative=union) if core else {'bounds':anchor,'source_review_only':True,'flags':[],'evidence':{}}
++            timings['native_analysis']+=time.monotonic()-t;bounds=detail['bounds'];only|=detail['source_review_only'];flags+=detail['flags']
++            if not any(p['closed_vertical_context'] for p in parts):only=True;flags.append('NO_CLOSED_COMPOSITION_CONTEXT')
++            ids={p['id'] for p in parts}
++            if any(f['left'] in ids or f['right'] in ids for f in conflicts):only=True;flags.append('COMPETING_PARENT_CHILD_SCENES_KEEP_ALTERNATIVES')
++            # A consensus may suppress a real disconnected detail. Never silently
++            # treat its absence as proof of optional text or safe tightening.
++            if union is not None:
++                ext=[max(0,union.bounds[0]*4),max(0,union.bounds[1]*4),min(reader.width,union.bounds[2]*4),min(reader.height,union.bounds[3]*4)]
++                if area(ext)>0 and overlap(ext,bounds)<area(ext)*.65:flags.append('SUBSTANTIAL_MODEL_MASK_DISAGREEMENT');only=True
++            seam_risks=technical_cut_risks(data,c,bounds)
++            if any(r['needs_review'] for r in seam_risks):only=True;flags.append('POSSIBLE_NATIVE_ART_CUT_AT_TECHNICAL_STRIP_SEAM')
++            outputs.append({'id':cid+'_SCENE_'+uid,'bounds':bounds,'original_model_bounds':anchor,'source_regions':source_regions(c,bounds),'scene_mask':core.record() if core else None,'union_mask':union.record() if union else None,'mask_grid':cfg['mask_grid'],'view_members':sorted(ids),'independent_views':len(parts),'vote_evidence':votes,'technical_cut_risks':seam_risks,'native_evidence':detail['evidence'],'artwork_support_hypothesis':detail.get('native_support_hypothesis'),'flags':flags,'metadata_only':only,'status':'needs_review' if only else 'proposed','kind':'ambiguous' if only else 'artwork','human_approved':False,'drawing_completeness':'UNESTABLISHED'})
++        outputs.sort(key=lambda p:(p['original_model_bounds'][1],-p['original_model_bounds'][0] if c.get('reading_direction')=='rtl' else p['original_model_bounds'][0]))
++        t=time.monotonic();unknown=coverage_tasks(reader,c,outputs,observations,cfg);timings['coverage']+=time.monotonic()-t
++        if export:
++            t=time.monotonic()
++            for p in outputs:
++                if control(root)!='run':atomic_json(root/'progress.json',{'phase':'EXPORT_INTERRUPTED','run_sha256':digest});return {'status':'EXPORT_INTERRUPTED','production_ready':False}
++                p['raster']=project_crop(reader,p,root)
++            timings['export']+=time.monotonic()-t
++        item={'chapter_id':cid,'source_count':len(sources),'views':view_count,'outputs':outputs,'layers':[dict(p,mask=p['mask'].record()) for p in observations],'conflicts':conflicts,'review_tasks':unknown,'status':'UNVERIFIED_RESEARCH','source_scope':c.get('acquisition'),'human_verified_instances':0}
++        atomic_json(root/(cid+'.json'),item);results.append(item)
++    # Rehash originals after computation as well as before any completed reuse.
++    load_dataset(dataset_path,True)
++    value={'schema_version':'composition-graph-native-evidence-1','dataset_sha256':data['dataset_sha256'],'run_sha256':digest,'chapters':results,'seconds':time.monotonic()-start,'stage_seconds':timings,'fresh_inference_views':fresh,'reused_views':cached,'resources':resource_usage(root),'actual_accuracy':None,'human_verified_references':0,'production_ready':False}
++    atomic_json(root/'predictions.json',value);atomic_json(root/'progress.json',{'phase':'COMPLETE_UNVERIFIED','run_sha256':digest,'human_approved':False});return value
++
++
++def main(argv=None):
++    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('dataset',type=Path);parser.add_argument('-o','--output',type=Path,required=True);parser.add_argument('--weights',type=Path,required=True);parser.add_argument('--config',type=Path,required=True);parser.add_argument('--chapters',nargs='+');parser.add_argument('--no-export',action='store_true');args=parser.parse_args(argv)
++    try:
++        result=run(args.dataset,args.output,args.weights,args.config,args.chapters,not args.no_export)
++        print(json.dumps({k:result.get(k) for k in ['seconds','stage_seconds','fresh_inference_views','reused_views','actual_accuracy','production_ready']},indent=2))
++    except (OSError,ValueError,RuntimeError,cv2.error) as exc:parser.exit(1,f'Error: {exc}\n')
++
++
++if __name__=='__main__':main()
+--- /dev/null
++++ b/manga_tool/benchmark/scene_layers.py
+@@ -0,0 +1,87 @@
++"""Learned region hypotheses. No predicted mask is a verified artwork label."""
++from dataclasses import dataclass
++import base64
++import hashlib
++import math
++import zlib
++import cv2
++import numpy as np
++from .dataset import file_hash
++
++
++@dataclass
++class Mask:
++    bounds: list
++    data: np.ndarray
++
++    @property
++    def pixels(self):return int(self.data.sum())
++
++    def crop(self,box):
++        a,b,c,d=self.bounds;x,y,xx,yy=max(a,box[0]),max(b,box[1]),min(c,box[2]),min(d,box[3])
++        return None if x>=xx or y>=yy else Mask([x,y,xx,yy],self.data[y-b:yy-b,x-a:xx-a])
++
++    def record(self):
++        packed=np.packbits(self.data.reshape(-1)).tobytes()
++        return {'bounds':self.bounds,'shape':list(self.data.shape),'pixels':self.pixels,'sha256':hashlib.sha256(packed).hexdigest(),'zlib_b64':base64.b64encode(zlib.compress(packed)).decode()}
++
++    @classmethod
++    def read(cls,value):
++        shape=value['shape'];box=value['bounds']
++        if len(shape)!=2 or any(type(n) is not int or n<=0 for n in shape) or math.prod(shape)>32000000:raise ValueError('Invalid mask allocation')
++        if len(box)!=4 or any(type(n) is not int or n<0 for n in box) or [box[3]-box[1],box[2]-box[0]]!=shape:raise ValueError('Invalid mask coordinates')
++        size=(math.prod(shape)+7)//8;decoder=zlib.decompressobj();bits=decoder.decompress(base64.b64decode(value['zlib_b64'],validate=True),size+1)
++        if len(bits)!=size or not decoder.eof or decoder.unused_data or hashlib.sha256(bits).hexdigest()!=value['sha256']:raise ValueError('Damaged mask checkpoint')
++        result=cls(box,np.unpackbits(np.frombuffer(bits,np.uint8))[:math.prod(shape)].reshape(shape).astype(bool))
++        if result.pixels!=value['pixels']:raise ValueError('Mask pixel-count mismatch')
++        return result
++
++
++def compact(data,origin):
++    ys,xs=np.nonzero(data)
++    if len(xs)==0:return None
++    x,y,xx,yy=int(xs.min()),int(ys.min()),int(xs.max())+1,int(ys.max())+1
++    return Mask([origin[0]+x,origin[1]+y,origin[0]+xx,origin[1]+yy],data[y:yy,x:xx])
++
++
++def intersection(a,b):
++    box=[max(a.bounds[0],b.bounds[0]),max(a.bounds[1],b.bounds[1]),min(a.bounds[2],b.bounds[2]),min(a.bounds[3],b.bounds[3])]
++    aa,bb=a.crop(box),b.crop(box)
++    return 0 if aa is None or bb is None else int((aa.data&bb.data).sum())
++
++
++class SceneModel:
++    classes=('bubble','panel','sfx','text')
++
++    def __init__(self,weights,config):
++        if file_hash(weights)!=config['model_sha256']:raise ValueError('Wrong model fingerprint')
++        self.config=config;cv2.setNumThreads(config['cpu_threads']);self.net=cv2.dnn.readNetFromONNX(str(weights))
++        self.net.setPreferableBackend(cv2.dnn.DNN_BACKEND_OPENCV);self.net.setPreferableTarget(cv2.dnn.DNN_TARGET_CPU)
++
++    def predict(self,image,box,view_id):
++        cfg=self.config;rgb=np.asarray(image.convert('RGB'));h,w=rgb.shape[:2];scale=cfg['model_long_edge']/max(h,w)
++        nw,nh=round(w*scale),round(h*scale);mw,mh=math.ceil(nw/32)*32,math.ceil(nh/32)*32;dx,dy=(mw-nw)//2,(mh-nh)//2
++        padded=np.full((mh,mw,3),114,np.uint8);padded[dy:dy+nh,dx:dx+nw]=cv2.resize(rgb,(nw,nh))
++        self.net.setInput(np.ascontiguousarray(padded.transpose(2,0,1)[None].astype(np.float32)/255))
++        result=self.net.forward(self.net.getUnconnectedOutLayersNames());rows=next((a for a in result if a.ndim==3),None);proto=next((a for a in result if a.ndim==4),None)
++        if rows is None or proto is None or rows.shape[:2]!=(1,40) or proto.shape[1]!=32:raise ValueError('Unsupported ONNX output contract')
++        rows=rows[0].T;proto=proto[0];grid=cfg['mask_grid'];gw,gh=math.ceil(w/grid),math.ceil(h/grid);origin=[box[0]//grid,box[1]//grid]
++        px=((np.arange(gw,dtype=np.float32)*grid+grid/2)*nw/w+dx)*proto.shape[2]/mw-.5
++        py=((np.arange(gh,dtype=np.float32)*grid+grid/2)*nh/h+dy)*proto.shape[1]/mh-.5;mx,my=np.meshgrid(px,py)
++        cx=(np.arange(gw)*grid+grid/2)*nw/w+dx;cy=(np.arange(gh)*grid+grid/2)*nh/h+dy
++        found=[]
++        for kind,category in enumerate(self.classes):
++            selected=rows[rows[:,4+kind]>=cfg['confidence']];boxes=[];scores=[];coeff=[]
++            for row in selected:
++                a,b,ww,hh=map(float,row[:4]);boxes.append([round(a-ww/2),round(b-hh/2),max(1,round(ww)),max(1,round(hh))]);scores.append(float(row[4+kind]));coeff.append(row[8:])
++            if not boxes:continue
++            for index in np.asarray(cv2.dnn.NMSBoxes(boxes,scores,cfg['confidence'],cfg['nms_iou'])).reshape(-1):
++                k=int(index);x,y,ww,hh=boxes[k];logits=(coeff[k]@proto.reshape(32,-1)).reshape(proto.shape[1:]);values=cv2.remap(logits,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=-100)
++                inside=(cx[None,:]>=x)&(cx[None,:]<x+ww)&(cy[:,None]>=y)&(cy[:,None]<y+hh);mask=compact((values>0)&inside,origin)
++                if mask is None:continue
++                native=[max(box[0],math.floor((x-dx)*w/nw)+box[0]),max(box[1],math.floor((y-dy)*h/nh)+box[1]),min(box[2],math.ceil((x+ww-dx)*w/nw)+box[0]),min(box[3],math.ceil((y+hh-dy)*h/nh)+box[1])]
++                closed=mask.bounds[0]>origin[0]+1 and mask.bounds[1]>origin[1]+2 and mask.bounds[2]<origin[0]+gw-1 and mask.bounds[3]<origin[1]+gh-2
++                # Full-width artwork can legitimately meet the chapter side edges.
++                closed_y=mask.bounds[1]>origin[1]+2 and mask.bounds[3]<origin[1]+gh-2
++                found.append({'id':f'{view_id}_{kind}_{k}','view_id':view_id,'view_box':box,'view_grid':[origin[0],origin[1],origin[0]+gw,origin[1]+gh],'category':category,'confidence':scores[k],'mask':mask,'model_box':native,'closed_vertical_context':closed_y,'closed_all_sides':closed})
++        return found
+--- a/manga_tool/benchmark/static/annotation_review.js
++++ b/manga_tool/benchmark/static/annotation_review.js
+@@ -5,3 +5,6 @@
+ const undoGuard=document.createElement('button');undoGuard.textContent='Undo last detail box';undoGuard.onclick=()=>{if(draft){draft.must_keep_boxes.pop();invalidateReference();fields();}};
+ const restoreReference=document.createElement('button');restoreReference.textContent='Restore previous revision as draft';restoreReference.onclick=async()=>{try{if(!draft||draft.revision<2)throw Error('No earlier saved revision.');const saved=await api('/api/restore',{id:draft.id,revision:draft.revision-1,expected_revision:draft.revision});labels=labels.filter(a=>a.id!==saved.id);labels.push(saved);draft=saved;updateList();fields();say('Previous reference restored as an unverified draft; history remains intact.');}catch(e){say(e.message);}};
+ el('export').before(undoGuard,restoreReference);
++
++// Failure taxonomy describes source evidence; it does not approve an artwork.
++const auditHelp=document.createElement('p');auditHelp.textContent='Audit issue tags: cross_strip_missing_art, essential_painted_border_cutoff, optional_exterior_balloon, overlapping_embedded_balloon_unavoidable, text_only_false_art, compound_scene. Keep uncertain labels as drafts.';document.body.append(auditHelp);
+--- /dev/null
++++ b/tests/test_composition_graph_audit.py
+@@ -0,0 +1,218 @@
++"""Engineering contracts, not verified manga accuracy references."""
++import copy
++import hashlib
++import json
++from pathlib import Path
++import numpy as np
++from PIL import Image,ImageDraw
++import pytest
++from manga_tool.benchmark.scene_layers import Mask
++from manga_tool.benchmark.composition_graph import groups,consensus,native_composition
++from manga_tool.benchmark.scene_experiment import run,project_crop,atomic_copy
++from manga_tool.benchmark.scene_evaluate import mask_iou,score_scene_trial
++from manga_tool.benchmark.dataset import freeze_dataset,file_hash,source_regions,atomic_json
++from manga_tool.chapter import Chapter
++
++CONFIG=json.loads((Path(__file__).parents[1]/'benchmark_spec/composition_graph_config.json').read_text())
++
++
++def observation(id,view,box,visible):
++    return {'id':id,'view_id':view,'category':'panel','mask':Mask(box,np.ones((box[3]-box[1],box[2]-box[0]),bool)),'view_grid':visible,'view_box':[n*4 for n in visible],'model_box':[n*4 for n in box],'confidence':.9,'closed_vertical_context':True}
++
++
++def test_chapter_masks_join_by_actual_shared_pixels_not_source_height():
++    a=observation('a','v1',[3,90,90,160],[0,0,100,160]);b=observation('b','v2',[3,90,90,230],[0,80,100,240])
++    tracks,conflicts=groups([a,b],CONFIG);assert len(tracks)==1 and not conflicts
++    stable,union,_=consensus(tracks[0],CONFIG);assert union.bounds==[3,90,90,230] and stable.pixels==87*140
++
++
++def test_distinct_panels_in_same_view_cannot_be_auto_fused():
++    a=observation('whole','A',[0,0,100,200],[0,0,100,200]);b=observation('top','B',[0,0,100,100],[0,0,100,200]);c=observation('bottom','B',[0,100,100,200],[0,0,100,200])
++    tracks,conflicts=groups([a,b,c],CONFIG);assert len(tracks)==2 and conflicts
++
++
++def test_neighboring_color_similar_frames_do_not_join_without_shared_mask_pixels():
++    a=observation('a','A',[0,0,100,50],[0,0,100,200]);b=observation('b','B',[0,60,100,120],[0,0,100,200])
++    assert len(groups([a,b],CONFIG)[0])==2
++
++
++def test_mask_disagreement_preserves_union_alternative_and_only_majority_in_core():
++    a=observation('a','A',[0,0,100,100],[0,0,120,120]);b=observation('b','B',[0,0,90,100],[0,0,120,120])
++    core,union,votes=consensus([a,b],CONFIG);assert core.bounds==[0,0,90,100] and union.bounds==[0,0,100,100] and votes['disagreement_cells']==1000
++
++
++def test_mask_checkpoint_corruption_is_rejected_and_budget_is_bounded():
++    mask=Mask([0,0,10,10],np.eye(10,dtype=bool));record=mask.record();assert np.array_equal(Mask.read(record).data,mask.data)
++    record['sha256']='0'*64
++    with pytest.raises(ValueError,match='Damaged'):Mask.read(record)
++    cfg=dict(CONFIG,max_mask_cells=20)
++    with pytest.raises(ValueError,match='budget'):consensus([observation('a','A',[0,0,10,10],[0,0,20,20])],cfg)
++
++
++def reader_for(tmp_path,image):
++    p=tmp_path/'source.png';image.save(p);s={'id':'S0001','source_id':'S0001','path':str(p),'order':1,'width':image.width,'height':image.height,'y0':0,'y1':image.height,'mode':'RGB','sha256':file_hash(p),'filename':p.name}
++    return Chapter('/',[s]),s
++
++
++def test_native_evidence_keeps_overflowing_helmet_full_background_and_both_characters(tmp_path):
++    im=Image.new('RGB',(160,240),'white');d=ImageDraw.Draw(im);d.rectangle((20,70,140,210),fill='#909080');d.rectangle((50,45,80,110),fill='#314173');d.ellipse((90,120,120,155),fill='#daaa60');d.rectangle((23,150,30,190),fill='black')
++    reader,s=reader_for(tmp_path,im);mask=Mask([5,18,36,53],np.ones((35,31),bool));result=native_composition(reader,mask,[],CONFIG)
++    b=result['bounds'];assert b[0]<=20 and b[1]<=45 and b[2]>140 and b[3]>210
++    assert 'NATIVE_PAINT_EXTENDS_PREDICTED_FRAME' in result['flags']
++    assert file_hash(s['path'])==s['sha256']
++
++
++def test_external_bubble_does_not_expand_artwork_but_embedded_pixels_are_untouched(tmp_path):
++    im=Image.new('RGB',(240,240),'white');d=ImageDraw.Draw(im);d.rectangle((100,40,220,210),fill='#415a70');d.ellipse((5,35,140,90),fill='white',outline='black',width=3);d.text((20,45),'TEXT',fill='black')
++    reader,_=reader_for(tmp_path,im);mask=Mask([0,9,56,53],np.ones((44,56),bool));bubble=Mask([0,8,36,24],np.ones((16,36),bool))
++    p=native_composition(reader,mask,[{'category':'bubble','confidence':.95,'model_box':[0,32,144,96],'mask':bubble}],CONFIG)
++    assert p['bounds'][0]>=90 and p['bounds'][1]<=40 and p['bounds'][2]>220 and p['bounds'][3]>210
++    output=tmp_path/'crop.png';reader.save_png(p['bounds'],output)
++    with Image.open(output) as saved:assert np.array_equal(np.asarray(saved),np.asarray(im.crop(p['bounds'])))
++
++
++def test_standalone_text_even_with_false_panel_mask_is_metadata_only(tmp_path):
++    im=Image.new('RGB',(160,200),'white');ImageDraw.Draw(im).text((20,50),'TEXT ONLY',fill='black',font_size=25)
++    reader,_=reader_for(tmp_path,im);mask=Mask([0,0,40,50],np.ones((50,40),bool))
++    result=native_composition(reader,mask,[{'category':'text','confidence':.95,'model_box':[0,0,160,200],'mask':mask}],CONFIG)
++    assert result['source_review_only'] and 'INSUFFICIENT_NONOPTIONAL_ILLUSTRATION_EVIDENCE' in result['flags']
++
++
++def corpus(tmp_path,chapters=1):
++    records=[]
++    for i in range(chapters):
++        folder=tmp_path/f'input{i}';folder.mkdir();im=Image.new('RGB',(160,320),'white');ImageDraw.Draw(im).rectangle((20,30,140,290),fill=['#314173','#503121'][i%2]);reader,s=reader_for(folder,im)
++        records.append({'chapter_id':f'C{i}','split':'development','available':True,'image_width':160,'image_height':320,'source_files':[s],'acquisition':'SYNTHETIC_ENGINEERING_ONLY','exhaustively_labeled':False})
++    path=tmp_path/'dataset.json';d=freeze_dataset(path,records,[],{'synthetic_test':True});weights=tmp_path/'fake.onnx';weights.write_bytes(b'fake-model');cfg=dict(CONFIG,model_sha256=file_hash(weights));config=tmp_path/'config.json';atomic_json(config,cfg)
++    return path,d,weights,config
++
++
++class FakeModel:
++    calls=[]
++    def __init__(self,*args):pass
++    def predict(self,image,box,view_id):
++        self.calls.append(view_id);g=[box[0]//4,box[1]//4,math_ceil(box[2]/4),math_ceil(box[3]/4)];b=[5,max(8,g[1]),36,min(73,g[3])]
++        if b[1]>=b[3]:return []
++        o=observation(view_id+'_panel',view_id,b,g);return [o]
++
++
++def math_ceil(x):
++    import math
++    return math.ceil(x)
++
++
++def test_multiple_chapters_have_distinct_source_maps_and_restart_without_inference(tmp_path):
++    ds,d,w,c=corpus(tmp_path,2);FakeModel.calls=[];root=tmp_path/'run';first=run(ds,root,w,c,model_factory=FakeModel)
++    assert len(first['chapters'])==2 and all(p['human_approved'] is False for ch in first['chapters'] for p in ch['outputs'])
++    def forbidden(*a):raise AssertionError('CNN must not be constructed on completed restart')
++    second=run(ds,root,w,c,model_factory=forbidden);assert second['fresh_inference_views']==0 and second['reused_views']==first['fresh_inference_views']
++    assert first['chapters']==second['chapters']
++    hashes=[ch['outputs'][0]['source_regions'][0]['sha256'] for ch in second['chapters']];assert len(set(hashes))==2
++
++
++def test_completed_trial_rejects_changed_settings_chapter_model_source_and_checkpoint(tmp_path):
++    ds,d,w,c=corpus(tmp_path);root=tmp_path/'run';run(ds,root,w,c,model_factory=FakeModel)
++    with pytest.raises(ValueError,match='Changed'):run(ds,root,w,c,chapters=['C0'],export=False,model_factory=FakeModel)
++    cfg=json.loads(c.read_text());cfg['crop_padding']=2;atomic_json(c,cfg)
++    with pytest.raises(ValueError,match='Changed'):run(ds,root,w,c,model_factory=FakeModel)
++    cfg['crop_padding']=CONFIG['crop_padding'];atomic_json(c,cfg)
++    with pytest.raises(ValueError,match='unavailable'):run(ds,root,w,c,chapters=['C1'],model_factory=FakeModel)
++    window=next((root/'windows').glob('*.json'));value=json.loads(window.read_text());value['payload_sha256']='bad';atomic_json(window,value)
++    with pytest.raises(ValueError,match='checkpoint'):run(ds,root,w,c,model_factory=FakeModel)
++    Image.new('RGB',(160,320),'red').save(d['chapters'][0]['source_files'][0]['path'])
++    with pytest.raises(ValueError,match='fingerprint'):run(ds,root,w,c,model_factory=FakeModel)
++
++
++def test_pause_resume_cancel_and_inference_crash_keep_completed_views(tmp_path):
++    ds,d,w,c=corpus(tmp_path);root=tmp_path/'run';root.mkdir();atomic_json(root/'control.json',{'action':'pause'})
++    assert run(ds,root,w,c,model_factory=FakeModel)['status']=='PAUSED'
++    atomic_json(root/'control.json',{'action':'cancel'});assert run(ds,root,w,c,model_factory=FakeModel)['status']=='CANCELLED'
++    atomic_json(root/'control.json',{'action':'run'});FakeModel.calls=[]
++    class Broken(FakeModel):
++        def predict(self,*args):
++            if len(FakeModel.calls)==1:raise RuntimeError('simulated crash')
++            return super().predict(*args)
++    with pytest.raises(RuntimeError,match='crash'):run(ds,root,w,c,model_factory=Broken)
++    assert len(list((root/'windows').glob('*.json')))==1
++    result=run(ds,root,w,c,model_factory=FakeModel);assert result['reused_views']==1
++
++
++@pytest.mark.parametrize('damage',['corrupt','truncate','missing','replaced'])
++def test_actual_projection_hash_repairs_from_valid_immutable_revision(tmp_path,damage):
++    ds,d,w,c=corpus(tmp_path);chapter=d['chapters'][0];reader=Chapter('/',chapter['source_files']);root=tmp_path/'run';root.mkdir()
++    p={'id':'C0_SCENE_TEST','bounds':[20,30,141,291],'source_regions':source_regions(chapter,[20,30,141,291]),'metadata_only':False}
++    saved=project_crop(reader,p,root);path=root/saved['projection'];original=path.read_bytes()
++    if damage=='missing':path.unlink()
++    elif damage=='truncate':path.write_bytes(original[:35])
++    elif damage=='replaced':Image.new('RGB',(20,20),'red').save(path)
++    else:path.write_bytes(b'not PNG')
++    assert project_crop(reader,p,root)['sha256']==saved['sha256'] and path.read_bytes()==original
++    p['metadata_only']=True;project_crop(reader,p,root);assert not path.exists() and (root/'revisions'/(saved['sha256']+'.png')).exists()
++    p['metadata_only']=False;project_crop(reader,p,root);assert path.read_bytes()==original
++
++
++def test_interrupted_atomic_projection_copy_preserves_existing_valid_file(tmp_path,monkeypatch):
++    import manga_tool.benchmark.scene_experiment as module
++    source=tmp_path/'source';source.write_bytes(b'new');target=tmp_path/'target';target.write_bytes(b'valid-old')
++    def crash(*a):raise OSError('simulated interrupted replacement')
++    monkeypatch.setattr(module.os,'replace',crash)
++    with pytest.raises(OSError):atomic_copy(source,target)
++    assert target.read_bytes()==b'valid-old' and not list(tmp_path.glob('*.tmp'))
++
++
++def test_no_labels_no_quality_score_no_inferred_approval(tmp_path):
++    ds,d,w,c=corpus(tmp_path);p=run(ds,tmp_path/'run',w,c,model_factory=FakeModel);gold={'dataset_sha256':d['dataset_sha256'],'chapters':[]};value=score_scene_trial(d,gold,p)
++    assert value['chapters'][0]['artwork_recall'] is None and value['mean_artwork_mask_iou'] is None and value['release_gate']['status']=='BLOCKED'
++    p['chapters'][0]['outputs'][0]['human_approved']=True
++    with pytest.raises(ValueError,match='approve'):score_scene_trial(d,gold,p)
++
++
++def test_mask_overlap_is_only_scored_against_explicit_artwork_polygons():
++    reference={'bounds':[0,0,8,8],'layers':[{'kind':'artwork','polygon':[[0,0],[7,0],[7,7],[0,7]]}]};whole=Mask([0,0,2,2],np.ones((2,2),bool));half=Mask([0,0,1,2],np.ones((2,1),bool))
++    assert mask_iou(reference,whole,4)['iou']==1 and mask_iou(reference,half,4)['iou']==.5
++    assert mask_iou({'bounds':[0,0,8,8],'layers':[]},whole,4) is None
++
++
++def test_original_sources_cannot_be_inside_experiment_export_directory(tmp_path):
++    ds,d,w,c=corpus(tmp_path)
++    with pytest.raises(ValueError,match='original sources'):run(ds,tmp_path,w,c,model_factory=FakeModel)
++
++
++def test_unavailable_or_holdout_chapter_is_not_used_as_development_evidence(tmp_path):
++    ds,d,w,c=corpus(tmp_path)
++    with pytest.raises(ValueError,match='unavailable'):run(ds,tmp_path/'run',w,c,chapters=['CH05_MISSING'],model_factory=FakeModel)
++
++
++def test_saved_native_mask_cells_are_hypotheses_not_an_approval(tmp_path):
++    im=Image.new('RGB',(160,200),'white');ImageDraw.Draw(im).rectangle((20,40,140,160),fill='#646480');reader,_=reader_for(tmp_path,im)
++    scene=Mask([5,10,36,41],np.ones((31,31),bool));result=native_composition(reader,scene,[],CONFIG);stored=Mask.read(result['native_support_hypothesis'])
++    assert stored.pixels>0 and result['evidence']['semantic_completeness']=='UNESTABLISHED'
++
++
++def test_crash_after_revision_commit_recovers_projection_without_losing_history(tmp_path,monkeypatch):
++    import manga_tool.benchmark.scene_experiment as module
++    ds,d,w,c=corpus(tmp_path);chapter=d['chapters'][0];reader=Chapter('/',chapter['source_files']);root=tmp_path/'run';root.mkdir();bounds=[20,30,141,291]
++    record={'id':'C0_SCENE_CRASH','bounds':bounds,'source_regions':source_regions(chapter,bounds),'metadata_only':False}
++    original_copy=module.atomic_copy
++    def crash(*args):raise OSError('simulated projection crash after immutable commit')
++    monkeypatch.setattr(module,'atomic_copy',crash)
++    with pytest.raises(OSError):project_crop(reader,record,root)
++    revisions=list((root/'revisions').glob('*.png'));assert len(revisions)==1 and (root/'exports/C0_SCENE_CRASH.json').exists()
++    sha=file_hash(revisions[0]);monkeypatch.setattr(module,'atomic_copy',original_copy)
++    result=project_crop(reader,record,root)
++    assert file_hash(root/result['projection'])==sha and file_hash(revisions[0])==sha
++    assert file_hash(chapter['source_files'][0]['path'])==chapter['source_files'][0]['sha256']
++
++
++def test_numpy_dependency_change_rejects_a_completed_inference_checkpoint(tmp_path,monkeypatch):
++    import manga_tool.benchmark.scene_experiment as module
++    ds,d,w,c=corpus(tmp_path);root=tmp_path/'run';run(ds,root,w,c,model_factory=FakeModel)
++    monkeypatch.setattr(module.np,'__version__','changed-test-version')
++    with pytest.raises(ValueError,match='Changed'):run(ds,root,w,c,model_factory=FakeModel)
++
++
++def test_internal_seams_are_not_cuts_and_narrow_cut_is_unknown_not_positive(tmp_path):
++    from manga_tool.benchmark.scene_cut_risk import technical_cut_risks
++    ds,d,w,c=corpus(tmp_path);chapter=copy.deepcopy(d['chapters'][0]);source=chapter['source_files'][0];second=dict(source,source_id='S0002',id='S0002',order=2,y0=320,y1=640);chapter['source_files'].append(second);chapter['image_height']=640
++    assert technical_cut_risks(d,chapter,[20,200,140,400])==[]
++    risks=technical_cut_risks(d,chapter,[0,320,30,400]);assert risks[0]['needs_review'] is True and risks[0]['possible_illustration_across_strip_seam'] is None
+--- /dev/null
++++ b/tools/compare_systemic_audit.py
+@@ -0,0 +1,56 @@
++"""Actual source rasters + historical/current/new geometry, never gold labels."""
++import argparse
++import html
++import json
++from pathlib import Path
++import sys
++import shutil
++import numpy as np
++from PIL import Image,ImageDraw,ImageFont
++sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
++from manga_tool.chapter import Chapter
++from manga_tool.benchmark.dataset import load_dataset,source_path,source_regions,file_hash,atomic_json
++from manga_tool.benchmark.composition_graph import overlap,area
++
++
++def build(audit,dataset,baseline,candidate,destination):
++    audit=Path(audit);out=Path(destination);out.mkdir(parents=True,exist_ok=True);d=load_dataset(dataset,True);c=next(c for c in d['chapters'] if c.get('available'));cid=c['chapter_id'];reader=Chapter('/',[dict(s,id=s['source_id'],path=str(source_path(d,cid,s)),mode='RGB') for s in c['source_files']]);sources={s['source_id']:s for s in c['source_files']}
++    old=json.loads(Path(baseline).read_text());new=json.loads(Path(candidate).read_text());before=next(c['outputs'] for c in old['chapters'] if c['chapter_id']==cid);after=next(c['outputs'] for c in new['chapters'] if c['chapter_id']==cid)
++    font=ImageFont.load_default(size=17)
++    def associate(outputs,roi):return max(outputs,key=lambda p:overlap(p['bounds'],roi)/(area(p['bounds'])+area(roi)-overlap(p['bounds'],roi))) if outputs else None
++    def global_box(ids,b):return [b[0],sources[ids[0]]['y0']+b[1],b[2],sources[ids[0]]['y0']+b[3]]
++    pairs=[];pages=['<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Unreleased audit comparisons</title><style>body{font:16px system-ui;background:#ddd}article{background:white;padding:10px;margin:20px 0}img{max-width:100%}pre{white-space:pre-wrap}</style><h1>Unreleased: actual native audit comparisons</h1><p>Ten available source strips, no whole chapter or held-out test. Historical audit boxes are NOT gold. Current and new outputs are unverified. Gray is viewer background; white/dark inside crop borders is source content. Metadata-only hypotheses are shown as diagnostic source locations and have NO art PNG.</p>']
++    for case in json.loads((audit/'regression_cases.json').read_text())['cases']:
++        roi=global_box(case['analysis_source_ids'],case['analysis_box_in_join']);past=global_box(case['previous_source_ids'],case['previous_box']);a=associate(before,roi);b=associate(after,roi);folder=out/case['id'];folder.mkdir(exist_ok=True)
++        items=[('Historical raster; '+case['user_status'],{'bounds':past}),('Current baseline; NOT APPROVED',a),('New composition; NOT APPROVED',b)]
++        height=max(p['bounds'][3]-p['bounds'][1] for _,p in items if p);canvas=Image.new('RGB',(2160,height+100),'#e0e0e0');draw=ImageDraw.Draw(canvas)
++        for i,(title,p) in enumerate(items):
++            draw.text((i*720+12,8),title,font=font,fill='black')
++            if not p:draw.text((i*720+12,35),'NO MATCHING PROPOSAL',font=font,fill='red');continue
++            draw.text((i*720+12,31),str(p['bounds']),font=font,fill='black');draw.text((i*720+12,54),'SOURCE REVIEW ONLY' if p.get('metadata_only') else 'UNVERIFIED',font=font,fill='#ae3200')
++            with reader.render(p['bounds']) as im:
++                canvas.paste(im,(i*720+12,85))
++                if i and not p.get('metadata_only'):
++                    path=folder/('baseline.png' if i==1 else 'candidate.png');im.save(path)
++                    with Image.open(path) as check:assert np.array_equal(np.asarray(im),np.asarray(check))
++        canvas.save(folder/'comparison.jpg',quality=94)
++        ctx=[0,max(0,min(p['bounds'][1] for _,p in items if p)-150),reader.width,min(reader.height,max(p['bounds'][3] for _,p in items if p)+150)]
++        with reader.render(ctx) as original:
++            context=original.copy();dr=ImageDraw.Draw(context)
++            for title,p,color in [('Baseline',a,'#ef553b'),('New',b,'#05ad6e')]:
++                if p:
++                    x,y,xx,yy=p['bounds'];dr.rectangle((x,y-ctx[1],xx-1,yy-ctx[1]-1),outline=color,width=3);dr.text((x,max(0,y-ctx[1])+2),title,font=font,fill=color)
++            for s in c['source_files']:
++                y=s['y0']-ctx[1]
++                if 0<=y<context.height:dr.line((0,y,reader.width,y),fill='#458eff',width=1);dr.text((4,y+4),s['source_id'],font=font,fill='#458eff')
++            context.save(folder/'original_context.jpg',quality=97)
++        record={'case_id':case['id'],'chapter_id':cid,'prior_user_status':case['user_status'],'gold_status':'NONE','historical_bounds':past,'association_roi_not_gold':roi,'baseline':a,'candidate':b,'other_intersecting_candidates':[p for p in after if overlap(p['bounds'],roi)>0],'context_bounds':ctx,'source_regions':source_regions(c,ctx),'original_chapter_y_offset':c.get('original_chapter_y_offset'),'audit_notes':case['analysis_notes'],'pairing_rule':'Maximum rectangle IoU with unapproved audit display ROI, for locating comparisons only; no quality score.'}
++        atomic_json(folder/'source_map.json',record);pairs.append(record)
++        pages.append(f'<article><h2>{case["id"]}: {case["user_status"]}; zero new approval</h2><p>{html.escape(case["analysis_notes"])}</p><a href="{case["id"]}/source_map.json">Full source map and competing candidates</a><img src="{case["id"]}/comparison.jpg"><details><summary>Original neighbor context and planned cuts</summary><img src="{case["id"]}/original_context.jpg"></details></article>')
++    for s in c['source_files']:
++        p=out/'originals'/s['filename'];p.parent.mkdir(exist_ok=True);shutil.copyfile(source_path(d,cid,s),p);assert file_hash(p)==s['sha256']
++    atomic_json(out/'source_pairs.json',{'dataset_sha256':d['dataset_sha256'],'run_sha256':new['run_sha256'],'human_verified_references':0,'cases':pairs});(out/'index.html').write_text('\n'.join(pages));return pairs
++
++
++if __name__=='__main__':
++    p=argparse.ArgumentParser(description=__doc__);p.add_argument('audit',type=Path);p.add_argument('dataset',type=Path);p.add_argument('baseline',type=Path);p.add_argument('candidate',type=Path);p.add_argument('-o','--output',type=Path,required=True);a=p.parse_args();print('Generated',len(build(a.audit,a.dataset,a.baseline,a.candidate,a.output)),'source-backed comparisons; none approved')
+--- /dev/null
++++ b/tools/fetch_scene_layers.py
+@@ -0,0 +1,36 @@
++"""Explicit optional research download. Never called from application startup."""
++import argparse
++import hashlib
++import os
++from pathlib import Path
++import tempfile
++import urllib.request
++URL='https://huggingface.co/chiqui7/yolo11-manga-seg/resolve/7f5f5c0464f2eeb57282f16da760eb8828a8716a/yolo11s-seg.onnx'
++SHA='d87389af4350954143a216bcfe40fd2ad93312cb136534e6073c9c740d98b646'
++SIZE=41227478
++
++
++def fetch(destination):
++    path=Path(destination);path.parent.mkdir(parents=True,exist_ok=True)
++    if path.exists():
++        if hashlib.sha256(path.read_bytes()).hexdigest()!=SHA:raise ValueError('Existing model has different bytes; use a new path')
++        return path
++    fd,tmp=tempfile.mkstemp(prefix='model-',suffix='.tmp',dir=path.parent)
++    try:
++        size=0;digest=hashlib.sha256()
++        with os.fdopen(fd,'wb') as output,urllib.request.urlopen(URL,timeout=60) as response:
++            while block:=response.read(1024*1024):
++                size+=len(block)
++                if size>SIZE:raise ValueError('Unexpected model size')
++                digest.update(block);output.write(block)
++            output.flush();os.fsync(output.fileno())
++        if size!=SIZE or digest.hexdigest()!=SHA:raise ValueError('Pinned model integrity check failed')
++        os.replace(tmp,path)
++    finally:Path(tmp).unlink(missing_ok=True)
++    return path
++
++
++if __name__=='__main__':
++    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('destination',type=Path);args=parser.parse_args()
++    print('Optional research weights: 41.2 MB. Model card declares MIT; training-data and downstream licensing not established.',flush=True)
++    print(fetch(args.destination))
+--- /dev/null
++++ b/tools/prepare_audit_corpus.py
+@@ -0,0 +1,33 @@
++"""Freeze supplied audit ORIGINALS as a partial development corpus, not gold."""
++import argparse
++from pathlib import Path
++import re
++import shutil
++import sys
++from PIL import Image
++sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
++from manga_tool.benchmark.dataset import file_hash,freeze_dataset,atomic_json
++
++
++def prepare(audit,destination,chapter_id='CH01_AUDIT'):
++    audit=Path(audit);dest=Path(destination)
++    if not re.fullmatch(r'[A-Za-z0-9_-]{1,80}',chapter_id):raise ValueError('Unsafe chapter ID')
++    items=sorted((audit/'source_originals').glob('*.jpg'))
++    if not items or any(not re.fullmatch(r'S\d+',p.stem) for p in items):raise ValueError('Expected original source IDs S####.jpg')
++    target=dest.parent/'sources'/chapter_id;target.mkdir(parents=True,exist_ok=True);records=[];y=0;previous=None
++    for p in items:
++        n=int(p.stem[1:]);out=target/p.name
++        if out.exists() and file_hash(out)!=file_hash(p):raise ValueError('Destination contains a different original')
++        if not out.exists():shutil.copyfile(p,out)
++        with Image.open(out) as im:im.verify()
++        with Image.open(out) as im:w,h=im.size
++        records.append({'source_id':p.stem,'filename':p.name,'path':str(out.resolve()),'sha256':file_hash(out),'bytes':out.stat().st_size,'width':w,'height':h,'order':n,'y0':y,'y1':y+h,'discontinuity_before':['missing_source_id_range'] if previous is not None and n!=previous+1 else []});y+=h;previous=n
++    c={'chapter_id':chapter_id,'split':'development','available':True,'acquisition':'Partial native source range supplied with audit; not a complete chapter','source_files':records,'image_width':max(s['width'] for s in records),'image_height':y,'reading_direction':'ltr','partial_source_range':True,'exhaustively_labeled':False}
++    if len({s['height'] for s in records})==1:c['original_chapter_y_offset']=(records[0]['order']-1)*records[0]['height']
++    data=freeze_dataset(dest,[c],[{'id':'AUDIT_AVAILABLE_SOURCE_RANGE','chapter_id':chapter_id,'bounds':[0,0,c['image_width'],y]}],{'audit_metadata_sha256':file_hash(audit/'regression_cases.json'),'all_available_originals_used':True,'human_approved_reference_labels':0})
++    atomic_json(dest.parent/'source_locations.json',{'dataset_sha256':data['dataset_sha256'],'sources':[{'chapter_id':chapter_id,'source_id':s['source_id'],'relative_path':'sources/'+chapter_id+'/'+s['filename'],'sha256':s['sha256']} for s in records]})
++    return data
++
++
++if __name__=='__main__':
++    p=argparse.ArgumentParser(description=__doc__);p.add_argument('audit',type=Path);p.add_argument('-o','--output',type=Path,required=True);p.add_argument('--chapter',default='CH01_AUDIT');a=p.parse_args();print(prepare(a.audit,a.output,a.chapter)['dataset_sha256'])
+--- /dev/null
++++ b/tools/rebuild_audit_fixtures.py
+@@ -0,0 +1,45 @@
++"""Restore absent audit PNG rasters from source maps. Never produces gold labels."""
++import argparse
++import json
++from pathlib import Path
++import re
++import shutil
++import sys
++from PIL import Image
++sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
++from manga_tool.benchmark.dataset import atomic_json,file_hash,valid_box
++
++
++def rebuild(root,destination):
++    root=Path(root).resolve();out=Path(destination).resolve()
++    if root==out:raise ValueError('Keep uploaded extraction unchanged; use a separate derived fixture directory')
++    records=json.loads((root/'regression_cases.json').read_text())
++    for name in ['source_originals','failed_crops','analysis_candidates','tests']:(out/name).mkdir(parents=True,exist_ok=True)
++    for p in (root/'source_originals').glob('*.jpg'):shutil.copyfile(p,out/'source_originals'/p.name)
++    for name in ['regression_cases.json','seam_guard.py','tests/test_regression.py']:shutil.copyfile(root/name,out/name)
++    provenance=[]
++    for c in records['cases']:
++        if not re.fullmatch(r'[A-Za-z0-9_-]+',c['id']) or c['gold_status']!='NONE':raise ValueError('Unexpected audit record identity/approval')
++        pieces=[];y=0
++        for item in c['analysis_source_map']:
++            if not re.fullmatch(r'S\d+',item['source_id']):raise ValueError('Unsafe source ID')
++            p=root/'source_originals'/(item['source_id']+'.jpg')
++            if file_hash(p)!=item['source_sha256']:raise ValueError('Changed source')
++            with Image.open(p) as im:piece=im.crop(valid_box(item['original_box'],*im.size)).convert('RGB')
++            if item['output_y_range']!=[y,y+piece.height]:raise ValueError('Noncontiguous source rows')
++            y+=piece.height;pieces.append(piece)
++        if len({im.width for im in pieces})!=1:raise ValueError('Different-width join')
++        result=Image.new('RGB',(pieces[0].width,y));y=0
++        for im in pieces:result.paste(im,(0,y));y+=im.height;im.close()
++        if list(result.size)!=c['analysis_size']:raise ValueError('Incorrect joined geometry')
++        result.save(out/'analysis_candidates'/(c['id']+'_NOT_GOLD.png'));result.close()
++        p=root/'source_originals'/(c['previous_source_ids'][0]+'.jpg')
++        if file_hash(p)!=c['previous_source_sha256']:raise ValueError('Changed historical source')
++        with Image.open(p) as im:im.crop(valid_box(c['previous_box'],*im.size)).convert('RGB').save(out/'failed_crops'/(c['id']+'_PREVIOUS.png'))
++        provenance.append({'id':c['id'],'user_status':c['user_status'],'gold_status':'NONE','previous_png_encoding':'Missing from supplied ZIP; decoded raster rebuilt from source coordinates.','analysis_crop':'Source-backed unapproved assistant hypothesis, not correct-label geometry.'})
++    atomic_json(out/'RECONSTRUCTION_PROVENANCE.json',{'audit_metadata_sha256':file_hash(root/'regression_cases.json'),'cases':provenance,'human_verified_reference_count':0})
++    return out
++
++
++if __name__=='__main__':
++    p=argparse.ArgumentParser(description=__doc__);p.add_argument('audit',type=Path);p.add_argument('destination',type=Path);a=p.parse_args();print(rebuild(a.audit,a.destination))
+--- /dev/null
++++ b/tools/run_composition_baseline.py
+@@ -0,0 +1,27 @@
++"""Fresh unchanged detector on all available development chapters in a corpus."""
++import argparse
++from pathlib import Path
++import sys
++import time
++sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
++from manga_tool.benchmark.dataset import load_dataset,source_path,source_regions,atomic_json
++from manga_tool.detection import propose_compositions,ALGORITHM_VERSION
++from manga_tool.storage import resource_usage
++
++
++def run(dataset,destination):
++    data=load_dataset(dataset,True);root=Path(destination);root.mkdir(parents=True,exist_ok=True);start=time.monotonic();chapters=[]
++    for c in data['chapters']:
++        if not c.get('available') or c['split']!='development':continue
++        sources=[dict(s,id=s['source_id'],path=str(source_path(data,c['chapter_id'],s)),mode='RGB',original_name=s['filename']) for s in c['source_files']]
++        t=time.monotonic();items,_,_=propose_compositions(root/c['chapter_id'],sources,min_gutter=12,padding=4,vertical=True);outputs=[]
++        for i,p in enumerate(items,1):
++            only=bool(p.get('metadata_only') or p.get('review_task') or p.get('proposal_role')=='child')
++            outputs.append({'id':c['chapter_id']+f'_BASE_{i:04d}','bounds':p['bounds'],'metadata_only':only,'kind':'ambiguous' if only else 'artwork','status':'needs_review' if only else 'proposed','human_approved':False,'source_regions':source_regions(c,p['bounds']),'flags':p.get('ambiguity_flags',[]),'native_evidence':p.get('artwork_layers',{})})
++        chapters.append({'chapter_id':c['chapter_id'],'outputs':outputs,'review_tasks':[],'seconds':time.monotonic()-t})
++    result={'dataset_sha256':data['dataset_sha256'],'algorithm_version':ALGORITHM_VERSION,'chapters':chapters,'seconds':time.monotonic()-start,'resources':resource_usage(root),'human_verified_references':0,'actual_accuracy':None}
++    atomic_json(root/'predictions.json',result);return result
++
++
++if __name__=='__main__':
++    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('dataset',type=Path);parser.add_argument('-o','--output',type=Path,required=True);a=parser.parse_args();run(a.dataset,a.output)
